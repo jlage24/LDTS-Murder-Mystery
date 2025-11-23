@@ -1,7 +1,9 @@
 package com.t11g04.cluedo;
 
 import com.t11g04.cluedo.gui.LanternaGUI;
+import com.t11g04.cluedo.model.menu.Menu;
 import com.t11g04.cluedo.states.DummyState;
+import com.t11g04.cluedo.states.MenuState;
 import com.t11g04.cluedo.states.State;
 
 import java.io.IOException;
@@ -12,7 +14,7 @@ public class Game {
 
     public Game() throws IOException {
         this.gui = new LanternaGUI(40, 20);
-        this.state = new DummyState(new Object());
+        this.state = new MenuState(new Menu());
     }
 
     public void run() throws IOException {
