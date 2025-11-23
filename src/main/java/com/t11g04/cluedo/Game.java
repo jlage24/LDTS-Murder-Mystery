@@ -1,5 +1,44 @@
 package com.t11g04.cluedo;
 
+import com.t11g04.cluedo.gui.LanternaGUI;
+import com.t11g04.cluedo.states.DummyState;
+import com.t11g04.cluedo.states.State;
+
+import java.io.IOException;
+
 public class Game {
-    //to be continued
+    private final LanternaGUI gui;
+    private State state;
+
+    public Game() throws IOException {
+        this.gui = new LanternaGUI(40, 20);
+        this.state = new DummyState(new Object());
+    }
+
+    public void run() throws IOException {
+        int FPS = 10; // run slowly for now
+        int frameTime = 1000 / FPS;
+
+        while (this.state != null) {
+            long startTime = System.currentTimeMillis();
+            gui.clear(); // clear the screen
+            state.step(this, gui, startTime); // run the logic
+            gui.refresh(); //show the changes
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            long sleepTime = frameTime - elapsedTime; // wait to maintain FPS
+            if (sleepTime > 0) {
+                try {
+                    Thread.sleep(sleepTime);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        gui.close();
+    }
+
+    // Allows states to change the current state (e.g., Menu -> Game)
+    public void setState(State state) {
+        this.state = state;
+    }
 }
