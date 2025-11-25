@@ -13,7 +13,7 @@ public class Game {
     private State state;
 
     public Game() throws IOException {
-        this.gui = new LanternaGUI(40, 20);
+        this.gui = new LanternaGUI(100, 50);
         this.state = new MenuState(new Menu());
     }
 
