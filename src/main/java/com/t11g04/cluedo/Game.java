@@ -18,7 +18,7 @@ public class Game {
     }
 
     public void run() throws IOException {
-        int FPS = 10; // run slowly for now
+        int FPS = 60; // run slowly for now
         int frameTime = 1000 / FPS;
 
         while (this.state != null) {
