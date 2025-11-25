@@ -4,7 +4,7 @@ import com.googlecode.lanterna.input.KeyStroke;
 import com.t11g04.cluedo.Game;
 import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.game.Arena;
-import com.t11g04.cluedo.model.game.ArenaViewer;
+import com.t11g04.cluedo.viewer.game.ArenaViewer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
