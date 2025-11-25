@@ -6,6 +6,7 @@ import com.t11g04.cluedo.model.menu.Menu;
 import com.t11g04.cluedo.states.GameState;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.elements.Wall;
+import com.t11g04.cluedo.model.game.elements.Player;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -36,6 +37,9 @@ public class MenuController {
                     walls.add(new Wall(6, 5));
                     walls.add(new Wall(7, 5));
                     arena.setWalls(walls);
+
+                    Player player = new Player(1, 1);
+                    arena.setPlayer(player);
 
                     game.setState(new GameState(arena));
                 }
