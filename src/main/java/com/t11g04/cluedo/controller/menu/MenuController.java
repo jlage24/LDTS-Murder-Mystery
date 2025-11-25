@@ -27,6 +27,14 @@ public class MenuController {
                 if (model.isSelected(0)) {
                     // Print to console for now
                     System.out.println("Start Game");
+                    // Create arena
+                    Arena testArena = new Arena(20, 20);
+                    List<Wall> walls = new ArrayList<>();
+                    walls.add(new Wall(5, 5));
+                    walls.add(new Wall(5, 6));
+                    testArena.setWalls(walls);
+
+                    game.setState(new GameState(testArena));
                 }
                 if (model.isSelected(1)) {
                     game.setState(null); // this terminates the game
