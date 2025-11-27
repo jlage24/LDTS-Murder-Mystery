@@ -6,10 +6,13 @@ import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.t11g04.cluedo.model.game.elements.ClueItem;
+import com.t11g04.cluedo.model.game.items.Card;
 import com.t11g04.cluedo.model.menu.Menu;
 import com.t11g04.cluedo.states.MenuState;
 
 import java.io.IOException;
+import java.util.List;
 
 public class ArenaController {
     private final Arena arena;
@@ -37,9 +40,26 @@ public class ArenaController {
         }
     }
 
+    private void checkClueCollection() {
+        Position playerPos = arena.getPlayer().getPosition();
+        List<ClueItem> items = arena.getClues();
+
+        for (int i = 0; i < items.size(); i++) {
+            ClueItem item = items.get(i);
+            if (item.getPosition().equals(playerPos)) {
+                Card foundCard = item.getCard(); // get card
+                arena.getNotebook().addCard(foundCard); // add to notebook
+                System.out.println("Found card: " + foundCard.getName()); // feedback (console for now)
+                items.remove(i);
+                break;
+            }
+        }
+    }
+
     private void movePlayer(Position position) {
         if (arena.isEmpty(position)) {
             arena.getPlayer().setPosition(position);
+            checkClueCollection();
         }
     }
 }
