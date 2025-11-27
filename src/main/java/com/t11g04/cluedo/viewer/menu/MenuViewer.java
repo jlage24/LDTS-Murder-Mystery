@@ -12,7 +12,7 @@ public class MenuViewer {
 
     public void draw(GUI gui) {
         // Draw title at the top
-        gui.drawText(5, 5, "DETECTIVE DUEL", "#FFFFFF");
+        gui.drawText(5, 5, "MYSTERY MURDER", "#FFFFFF");
 
         // Draw options below the title (starts at y = 7)
         for (int i = 0; i < model.getNumberEntries(); i++) {

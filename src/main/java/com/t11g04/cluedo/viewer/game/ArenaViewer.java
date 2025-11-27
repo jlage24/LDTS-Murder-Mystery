@@ -12,7 +12,6 @@ import java.util.List;
 
 public class ArenaViewer {
     public void draw(GUI gui, Arena arena){
-        gui.clear();
         List<Wall> walls = arena.getWalls();
 
         // Draw each wall as "#" character in brown
