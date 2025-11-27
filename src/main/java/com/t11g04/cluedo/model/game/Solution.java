@@ -15,6 +15,19 @@ public class Solution {
         this.weapon = w;
         this.scene = r;
     }
+
+    public Suspect getMurderer() {
+        return murderer;
+    }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
+
+    public Room getScene() {
+        return scene;
+    }
+
     public boolean check(Suspect s, Weapon w, Room r){
         return murderer == s && weapon == w && scene == r;
     }
