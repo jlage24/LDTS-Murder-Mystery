@@ -8,6 +8,8 @@ import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.Solution;
 import com.t11g04.cluedo.model.menu.Accusation;
+import com.t11g04.cluedo.states.WinState;
+import com.t11g04.cluedo.states.LoseState;
 
 import java.io.IOException;
 
@@ -40,13 +42,13 @@ public class AccusationController {
     }
 
     private void changeSelection(int direction) {
-        if (activeRow == 0) {
+        if (activeRow == 0) { // Suspect
             if (direction > 0) model.nextSuspect();
             else model.prevSuspect();
-        } else if (activeRow == 1) {
+        } else if (activeRow == 1) { // Weapon
             if (direction > 0) model.nextWeapon();
             else model.prevWeapon();
-        } else if (activeRow == 2) {
+        } else if (activeRow == 2) { // Room
             if (direction > 0) model.nextRoom();
             else model.prevRoom();
         }

@@ -7,6 +7,8 @@ import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.menu.Accusation;
 import com.t11g04.cluedo.viewer.menu.AccusationViewer;
 
+import java.io.IOException;
+
 public class AccusationState  extends State<Accusation> {
     private final AccusationController controller;
     private final AccusationViewer viewer;
@@ -18,7 +20,7 @@ public class AccusationState  extends State<Accusation> {
     }
 
     @Override
-    public void step(Game game, GUI gui, long time) {
+    public void step(Game game, GUI gui, long time) throws IOException {
         viewer.draw(gui, controller.getActiveRow());
         controller.step(game, gui, time);
     }
