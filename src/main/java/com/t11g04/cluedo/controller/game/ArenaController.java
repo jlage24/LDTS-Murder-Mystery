@@ -11,6 +11,8 @@ import com.t11g04.cluedo.model.game.items.Card;
 import com.t11g04.cluedo.model.menu.Menu;
 import com.t11g04.cluedo.states.MenuState;
 import com.t11g04.cluedo.states.NotebookState;
+import com.t11g04.cluedo.model.menu.Accusation;
+import com.t11g04.cluedo.states.AccusationState;
 
 import java.io.IOException;
 import java.util.List;
@@ -23,13 +25,21 @@ public class ArenaController {
     public void step(Game game, GUI gui, long time) throws IOException{
         KeyStroke key = gui.getNextAction();
         if (key == null) return;
+
         if (key.getKeyType() == KeyType.Character &&
                 (key.getCharacter() == 'n' || key.getCharacter() == 'N')) {
             game.setState(new NotebookState(arena.getNotebook(), arena));
             return;
         }
+
         if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
             game.setState(new MenuState(new Menu()));
+        }
+
+        if (key.getKeyType() == KeyType.Character &&
+                (key.getCharacter() == 'a' || key.getCharacter() == 'A')) {
+            game.setState(new AccusationState(new Accusation(), arena));
+            return;
         }
 
         if (key.getKeyType() == KeyType.ArrowUp) {
