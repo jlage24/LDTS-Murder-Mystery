@@ -1,10 +1,12 @@
 package com.t11g04.cluedo.model.game;
 
 import com.t11g04.cluedo.model.Position;
+import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.elements.Player;
 import com.t11g04.cluedo.model.game.elements.Wall;
 import com.t11g04.cluedo.model.game.items.Card;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Arena {
@@ -14,11 +16,13 @@ public class Arena {
     private Player player;
     private Notebook notebook;
     private Solution solution;
-    private List<Card> scatteredClues; // NEW: Clues waiting to be found
+    private List<Card> scatteredClues;
+    private List<ClueItem> clues;
 
     public Arena(int width, int height) {
         this.width = width;
         this.height = height;
+        this.clues = new ArrayList<>();
     }
 
     public int getWidth() {
@@ -29,7 +33,9 @@ public class Arena {
         return height;
     }
 
-    public Player getPlayer(){return player; }
+    public Player getPlayer(){
+        return player;
+    }
 
     public List<Wall> getWalls() {
         return walls;
@@ -47,11 +53,17 @@ public class Arena {
         return scatteredClues;
     }
 
+    public List<ClueItem> getClues() {
+        return clues;
+    }
+
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
     }
 
-    public void setPlayer(Player player){this.player = player; }
+    public void setPlayer(Player player){
+        this.player = player;
+    }
 
     public void setNotebook(Notebook notebook) {
         this.notebook = notebook;
@@ -63,6 +75,10 @@ public class Arena {
 
     public void setScatteredClues(List<Card> clues) {
         this.scatteredClues = clues;
+    }
+
+    public void setClues(List<ClueItem> clues) {
+        this.clues = clues;
     }
 
     public boolean isEmpty(Position position){
