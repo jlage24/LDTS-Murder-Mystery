@@ -2,6 +2,7 @@ package com.t11g04.cluedo.controller.menu;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t11g04.cluedo.Game;
+import com.t11g04.cluedo.model.game.MysteryBuilder;
 import com.t11g04.cluedo.model.game.arena.LoaderArenaBuilder;
 import com.t11g04.cluedo.model.menu.Menu;
 import com.t11g04.cluedo.states.GameState;
@@ -37,6 +38,7 @@ public class MenuController {
 
                         // Add the Player manually for now
                         arena.setPlayer(new Player(5, 5));
+                        MysteryBuilder.configureArena(arena);
                         game.setState(new GameState(arena));
                     } catch (IOException e) {
                         e.printStackTrace();
