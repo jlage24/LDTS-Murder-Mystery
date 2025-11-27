@@ -15,7 +15,6 @@ public class NotebookViewer {
     }
 
     public void draw(GUI gui) {
-        gui.clear();
 
         gui.drawText(5, 2, "DETECTIVE NOTEBOOK", "#FFFFFF");
         gui.drawText(5, 3, "Press 'N' or 'ESC' to return", "#AAAAAA");
