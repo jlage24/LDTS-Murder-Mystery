@@ -69,4 +69,8 @@ public class AccusationController {
             game.setState(new LoseState(solution));
         }
     }
+
+    public int getActiveRow() {
+        return activeRow;
+    }
 }
