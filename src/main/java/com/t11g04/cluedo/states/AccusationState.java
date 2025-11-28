@@ -16,7 +16,7 @@ public class AccusationState  extends State<Accusation> {
     public AccusationState(Accusation model, Arena arena) {
         super(model);
         this.controller = new AccusationController(model, arena);
-        this.viewer = new.AccusationViewer(model);
+        this.viewer = new AccusationViewer(model);
     }
 
     @Override
