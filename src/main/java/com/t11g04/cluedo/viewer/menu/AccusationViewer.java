@@ -34,7 +34,7 @@ public class AccusationViewer {
 
         if (isActive){
             gui.drawText(38, y, "◄", "#FFD700");
-            gui.drawText(42 + value.length(), y, "►", "#FFD700");
+            gui.drawText(45 + value.length(), y, "►", "#FFD700");
         }
     }
 }
