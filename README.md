@@ -31,21 +31,27 @@ This project was developed by *Diogo Afonso (up202406470@fe.up.pt)*, *João Lage
 #### Screenshots
 
 ![Menu Screen](docs/screenshots/menu.png)
+
 *Main menu with navigation options*
 
 ![Game Arena](docs/screenshots/arena.png)
+
 *Player exploring the mansion and collecting clues*
 
 ![Detective Notebook](docs/screenshots/notebook.png)
+
 *Notebook showing collected clues marked with [X]*
 
 ![Accusation Screen](docs/screenshots/accusation.png)
+
 *Making the final accusation*
 
 ![Win Screen](docs/screenshots/win.png)
+
 *You win!*
 
 ![Lose Screen](docs/screenshots/lose.png)
+
 *You lose...*
 
 ---
