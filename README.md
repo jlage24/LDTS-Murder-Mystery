@@ -68,7 +68,7 @@ The following features are planned for the final delivery:
 
 - **Step Counter & Time Limit** - Track player movement and add optional step/time constraints for increased challenge.
 
-- **Enhanced UI** - A prettier visual experience, featuring a HUD displaying current statistics (steps taken, clues found, distance to culprit etc.).
+- **Enhanced UI** - A prettier visual experience, featuring a HUD displaying current statistics (steps taken, clues found, distance to culprit, etc.).
 
 ---
 
