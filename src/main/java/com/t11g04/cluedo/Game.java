@@ -2,7 +2,6 @@ package com.t11g04.cluedo;
 
 import com.t11g04.cluedo.gui.LanternaGUI;
 import com.t11g04.cluedo.model.menu.Menu;
-import com.t11g04.cluedo.states.DummyState;
 import com.t11g04.cluedo.states.MenuState;
 import com.t11g04.cluedo.states.State;
 
