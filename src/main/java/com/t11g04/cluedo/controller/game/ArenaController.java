@@ -74,6 +74,7 @@ public class ArenaController {
     private void movePlayer(Position position) {
         if (arena.isEmpty(position)) {
             arena.getPlayer().setPosition(position);
+            arena.getPlayer().incrementSteps();
             checkClueCollection();
         }
     }
