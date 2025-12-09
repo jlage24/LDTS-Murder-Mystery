@@ -12,20 +12,21 @@ import java.util.List;
 
 public class ArenaViewer {
     public void draw(GUI gui, Arena arena){
+        int HUD_HEIGHT = 2;
         List<Wall> walls = arena.getWalls();
 
         // Draw each wall as "#" character in brown
         for (Wall wall : walls){
-            gui.drawText(wall.getPosition().getX(), wall.getPosition().getY(), "#", "#A52A2A");
+            gui.drawText(wall.getPosition().getX(), wall.getPosition().getY() + HUD_HEIGHT, "#", "#A52A2A");
         }
 
         // Draw player
         Player player = arena.getPlayer();
-        gui.drawText(player.getPosition().getX(), player.getPosition().getY(), "D", "#FF0000");
+        gui.drawText(player.getPosition().getX(), player.getPosition().getY() + HUD_HEIGHT, "D", "#FF0000");
 
         // Draw clues
         for (ClueItem item : arena.getClues()){
-            gui.drawText(item.getPosition().getX(), item.getPosition().getY(), "?", "#FFFF00");
+            gui.drawText(item.getPosition().getX(), item.getPosition().getY() + HUD_HEIGHT, "?", "#FFFF00");
         }
     }
 }
