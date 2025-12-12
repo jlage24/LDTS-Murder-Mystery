@@ -1,5 +1,6 @@
 package com.t11g04.cluedo.model.game.arena;
 
+import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.elements.Wall;
 
 import java.io.BufferedReader;
@@ -47,5 +48,13 @@ public class LoaderArenaBuilder extends ArenaBuilder {
             }
         }
         return walls;
+    }
+
+    @Override
+    public Arena createArena() {
+        Arena arena = new Arena(getWidth(), getHeight());
+        arena.setWalls(createWalls());
+        arena.setMapLines(lines);
+        return arena;
     }
 }

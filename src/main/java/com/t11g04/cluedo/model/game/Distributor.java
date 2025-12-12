@@ -40,6 +40,20 @@ public class Distributor {
         for (ClueItem item : existingItems) {
             if (item.getPosition().equals(pos)) return false;
         }
+        if (!isEmptySpace(arena, pos)) return false;
         return true;
+    }
+
+    private static boolean isEmptySpace(Arena arena, Position pos) {
+        List<String> mapLines = arena.getMapLines();
+
+        if (mapLines == null) return true;
+        int x = pos.getX();
+        int y = pos.getY();
+        if (y < 0 || y >= mapLines.size()) return false;
+        String line = mapLines.get(y);
+        if (x < 0 || x >= line.length()) return false;
+        char c = line.charAt(x);
+        return c == ' ';
     }
 }
