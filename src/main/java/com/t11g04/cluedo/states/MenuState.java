@@ -22,6 +22,7 @@ public class MenuState extends State<Menu> {
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         KeyStroke key = gui.getNextAction(); // get input from the user
+        if (handleWindowClose(game, key)) return;
         controller.step(game, key, time);
         viewer.draw(gui);
     }

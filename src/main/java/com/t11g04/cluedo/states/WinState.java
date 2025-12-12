@@ -19,6 +19,7 @@ public class WinState extends State<Object> {
         gui.drawText(28, 22, "Press ENTER to Exit", "#AAAAAA");
 
         KeyStroke key = gui.getNextAction();
+        if (handleWindowClose(game, key)) return;
         if (key != null && key.getKeyType() == KeyType.Enter){
             game.setState(null); // End game
         }

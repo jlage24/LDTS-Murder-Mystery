@@ -28,6 +28,7 @@ public class LoseState extends State<Solution> {
         gui.drawText(28, 25, "Press ENTER to Exit", "#AAAAAA");
 
         KeyStroke key = gui.getNextAction();
+        if (handleWindowClose(game, key)) return;
         if (key != null && key.getKeyType() == KeyType.Enter){
             game.setState(null);
         }

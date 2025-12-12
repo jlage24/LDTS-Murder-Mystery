@@ -37,6 +37,8 @@ public class AccusationController {
                 changeSelection(1);
             } else if (key.getKeyType() == KeyType.Enter) {
                 checkAccusation(game);
+            } else if (key.getKeyType() == KeyType.EOF) {
+                game.setState(null);
             }
         }
     }

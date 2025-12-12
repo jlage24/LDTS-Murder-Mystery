@@ -26,6 +26,11 @@ public class ArenaController {
         KeyStroke key = gui.getNextAction();
         if (key == null) return;
 
+        if (key.getKeyType() == KeyType.EOF) {
+            game.setState(null);
+            return;
+        }
+
         if (key.getKeyType() == KeyType.Character &&
                 (key.getCharacter() == 'n' || key.getCharacter() == 'N')) {
             game.setState(new NotebookState(arena.getNotebook(), arena));

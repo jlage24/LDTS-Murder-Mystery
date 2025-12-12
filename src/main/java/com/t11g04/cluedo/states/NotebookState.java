@@ -23,6 +23,7 @@ public class NotebookState extends State<Notebook> {
     @Override
     public void step(Game game, GUI gui, long time) throws IOException {
         KeyStroke key = gui.getNextAction();
+        if (handleWindowClose(game, key)) return;
         controller.step(game, key, time);
         viewer.draw(gui);
     }
