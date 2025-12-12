@@ -18,6 +18,7 @@ public class Arena {
     private Solution solution;
     private List<Card> scatteredClues;
     private List<ClueItem> clues;
+    private List<String> mapLines;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -57,6 +58,10 @@ public class Arena {
         return clues;
     }
 
+    public List<String> getMapLines() {
+        return mapLines;
+    }
+
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
     }
@@ -79,6 +84,10 @@ public class Arena {
 
     public void setClues(List<ClueItem> clues) {
         this.clues = clues;
+    }
+
+    public void setMapLines(List<String> mapLines) {
+        this.mapLines = mapLines;
     }
 
     public boolean isEmpty(Position position){

@@ -13,6 +13,7 @@ import java.io.IOException;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
+    private final TextGraphics graphics;
 
     public LanternaGUI(int width, int height) throws IOException {
         // Create a terminal window
@@ -20,6 +21,7 @@ public class LanternaGUI implements GUI {
 
         // Wrap the terminal in a screen
         this.screen = new TerminalScreen(terminal);
+        this.graphics = screen.newTextGraphics();
 
         this.screen.setCursorPosition(null); // no cursor needed
         this.screen.startScreen(); // the screen must be started
@@ -28,7 +30,6 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawText(int x, int y, String text, String color) {
-        TextGraphics graphics = screen.newTextGraphics();
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
         graphics.putString(x, y, text);
     }
