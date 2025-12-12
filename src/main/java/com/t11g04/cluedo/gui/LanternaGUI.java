@@ -8,8 +8,16 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 
+import java.awt.Font;
+import java.awt.Window;
+import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -17,15 +25,57 @@ public class LanternaGUI implements GUI {
 
     public LanternaGUI(int width, int height) throws IOException {
         // Create a terminal window
-        Terminal terminal = new DefaultTerminalFactory().setInitialTerminalSize(new TerminalSize(width, height)).createTerminal();
+        try {
+            // Load font
+            URL resource = getClass().getClassLoader().getResource("fonts/CourierPrime-Regular.ttf");
+            if (resource == null) {
+                throw new IOException("Font file not found!");
+            }
 
-        // Wrap the terminal in a screen
-        this.screen = new TerminalScreen(terminal);
-        this.graphics = screen.newTextGraphics();
+            File fontFile = new File(resource.toURI());
+            Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(font);
 
-        this.screen.setCursorPosition(null); // no cursor needed
-        this.screen.startScreen(); // the screen must be started
-        this.screen.doResizeIfNecessary(); // resize screen if necessary
+            // Adjust font size
+            Font loadedFont = font.deriveFont(Font.PLAIN, 16f);
+
+            // Create Font Configuration
+            AWTTerminalFontConfiguration fontConfig =
+                    AWTTerminalFontConfiguration.newInstance(loadedFont);
+
+            // Create Terminal
+            Terminal terminal = new DefaultTerminalFactory()
+                    .setInitialTerminalSize(new TerminalSize(width, height))
+                    .setTerminalEmulatorFontConfiguration(fontConfig)
+                    .setForceAWTOverSwing(true)
+                    .createTerminal();
+
+            if (terminal instanceof Window) {
+                ((Window) terminal).addWindowListener(new WindowAdapter() {
+                    @Override
+                    public void windowClosing(WindowEvent e) {
+                        try {
+                            screen.close();
+                            ((Window) terminal).dispose();
+                            System.exit(0);
+                        } catch (IOException ex) {
+                            ex.printStackTrace();
+                        }
+                    }
+                });
+            }
+
+            // Wrap the terminal in a screen
+            this.screen = new TerminalScreen(terminal);
+            this.graphics = screen.newTextGraphics();
+
+            this.screen.setCursorPosition(null); // no cursor needed
+            this.screen.startScreen(); // the screen must be started
+            this.screen.doResizeIfNecessary(); // resize screen if necessary
+        } catch (Exception e) {
+            throw new IOException("Failed to load custom font: " + e.getMessage(), e);
+        }
     }
 
     @Override
