@@ -17,7 +17,7 @@ public class ArenaViewer {
 
         // Draw each wall as "#" character in brown
         for (Wall wall : walls){
-            gui.drawText(wall.getPosition().getX(), wall.getPosition().getY() + HUD_HEIGHT, "█", "#A52A2A");
+            gui.drawText(wall.getPosition().getX(), wall.getPosition().getY() + HUD_HEIGHT, "█", "#FFFFFF");
         }
 
         // Draw player
