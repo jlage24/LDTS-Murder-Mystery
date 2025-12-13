@@ -2,6 +2,7 @@ package com.t11g04.cluedo.model.game;
 
 import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
+import com.t11g04.cluedo.model.game.elements.Culprit;
 import com.t11g04.cluedo.model.game.elements.Player;
 import com.t11g04.cluedo.model.game.elements.Wall;
 import com.t11g04.cluedo.model.game.items.Card;
@@ -19,6 +20,7 @@ public class Arena {
     private List<Card> scatteredClues;
     private List<ClueItem> clues;
     private List<String> mapLines;
+    private Culprit culprit;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -62,6 +64,8 @@ public class Arena {
         return mapLines;
     }
 
+    public Culprit getCulprit() {return culprit; }
+
     public void setWalls(List<Wall> walls) {
         this.walls = walls;
     }
@@ -89,6 +93,8 @@ public class Arena {
     public void setMapLines(List<String> mapLines) {
         this.mapLines = mapLines;
     }
+
+    public void setCulprit(Culprit culprit) {this.culprit = culprit; }
 
     public boolean isEmpty(Position position){
         // Check bounds
