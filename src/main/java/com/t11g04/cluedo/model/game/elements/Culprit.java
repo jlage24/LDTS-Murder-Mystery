@@ -29,7 +29,6 @@ public class Culprit extends Element{
         this.moveCooldown = moveCooldown;
     }
 
-    @Override
     public char getSymbol(){
         return 'C';
     }
