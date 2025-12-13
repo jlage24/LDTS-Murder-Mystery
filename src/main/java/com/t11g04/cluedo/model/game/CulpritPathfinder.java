@@ -4,6 +4,9 @@ import com.t11g04.cluedo.model.Position;
 import java.util.*;
 
 public class CulpritPathfinder {
+
+    // Culprit finds the shortest path on a grid with obstacles (walls)
+
     public static Position getNextStepTowardsPlayer(Arena arena, Position from, Position target){
         if (from.equals(target)){
             return from;
@@ -11,13 +14,16 @@ public class CulpritPathfinder {
         int width = arena.getWidth();
         int height = arena.getHeight();
 
+        // Visited matrix to mark explored cells
         boolean[][] visited = new boolean[height][width];
         Position[][] predecessor = new Position[height][width];
 
+        // Queue for searching
         Queue<Position> queue = new ArrayDeque<>();
         queue.add(from);
         visited[from.getY()][from.getX()] = true;
 
+        // Direction vectors
         int[] dx = {0, 0, -1, 1};
         int[] dy = {-1, 1, 0, 0};
 
@@ -27,11 +33,13 @@ public class CulpritPathfinder {
                 break;
             }
 
+            // Explore neighbors in 4 directions
             for (int dir = 0; dir < 4; dir++){
                 int nx = current.getX() + dx[dir];
                 int ny = current.getY() + dy[dir];
                 Position next = new Position(nx, ny);
 
+                // Check if cells are walkable
                 if (ny < 0 || ny >= height || nx < 0 || nx >= width) continue;
                 if (visited[ny][nx]) continue;
                 if (!arena.isEmpty(next) && !next.equals(target)) continue;
@@ -45,6 +53,7 @@ public class CulpritPathfinder {
             return from;
         }
 
+        // Reconstruct path from target back to 'from'
         Position step = target;
         Position previous = predecessor[step.getY()][step.getX()];
 

@@ -3,8 +3,8 @@ package com.t11g04.cluedo.model.game.elements;
 import com.t11g04.cluedo.model.Position;
 
 public class Culprit extends Element{
-    private int moveCooldown;
-    private int cooldownCounter;
+    private int moveCooldown; // How many frames to wait between moves (smaller = faster)
+    private int cooldownCounter; // Counts frames since the last movement
 
     public Culprit (int x, int y, int moveCooldown){
         super(x, y);
