@@ -22,7 +22,7 @@ public class AccusationViewer {
         drawRow(gui, startY + 6, "WHERE?", model.getSelectedRoom().name(), activeRow == 2);
 
         // Draw instructions
-        gui.drawText(20, startY + 10, "↑↓ to change row  |  ←→ to change selection  |  ENTER to confirm", "#888888");
+        gui.drawText(5, startY + 10, "↑↓ to change row  |  ←→ to change selection  |  ENTER to confirm | 'A' or ESC to return ", "#888888");
     }
 
     private void drawRow(GUI gui, int y, String label, String value, boolean isActive){

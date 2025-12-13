@@ -8,6 +8,7 @@ import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.Solution;
 import com.t11g04.cluedo.model.menu.Accusation;
+import com.t11g04.cluedo.states.GameState;
 import com.t11g04.cluedo.states.WinState;
 import com.t11g04.cluedo.states.LoseState;
 
@@ -39,6 +40,10 @@ public class AccusationController {
                 checkAccusation(game);
             } else if (key.getKeyType() == KeyType.EOF) {
                 game.setState(null);
+            } else if (key.getKeyType() == KeyType.Escape ||
+                    (key.getKeyType() == KeyType.Character && (key.getCharacter() == 'a' || key.getCharacter() == 'A'))) {
+                // Go back to the arena
+                game.setState(new GameState(arena));
             }
         }
     }

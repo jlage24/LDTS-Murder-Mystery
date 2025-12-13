@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.Random;
 
 public class MysteryBuilder {
-    private void placeCulprit(Arena arena){
+    private void placeCulprit(Arena arena, Difficulty difficulty){
         Random random = new Random();
         Position pos;
         int tries = 0;
@@ -23,12 +23,12 @@ public class MysteryBuilder {
             tries++;
         } while ((!arena.isEmpty(pos) || pos.equals(arena.getPlayer().getPosition())) && tries < 100);
 
-        int moveCooldown = 3;
+        int moveCooldown = difficulty.getCulpritCooldown();
         arena.setCulprit(new Culprit(pos.getX(), pos.getY(), moveCooldown));
     }
 
 
-    public static void configureArena(Arena arena){
+    public static void configureArena(Arena arena, Difficulty difficulty){
         // Prepare decks
         List<Suspect> suspects = new ArrayList<>(Arrays.asList(Suspect.values()));
         List<Weapon> weapons = new ArrayList<>(Arrays.asList(Weapon.values()));
@@ -69,6 +69,11 @@ public class MysteryBuilder {
         // Store the REST as Scattered Clues (to be placed on map later)
         arena.setScatteredClues(innocentCards);
 
-        new MysteryBuilder().placeCulprit(arena);
+        new MysteryBuilder().placeCulprit(arena, difficulty);
+    }
+
+    // Default for tests
+    public static void configureArena(Arena arena){
+        configureArena(arena, Difficulty.NORMAL);
     }
 }
