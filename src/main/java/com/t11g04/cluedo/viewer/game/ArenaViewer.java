@@ -12,7 +12,7 @@ import com.t11g04.cluedo.model.game.elements.Culprit;
 
 
 public class ArenaViewer {
-    private static final int HUD_HEIGHT = 2;
+    private static final int HUD_HEIGHT = 3;
     private static final String DETECTIVE_SPRITE = "sprites/detective.png";
     private static final String CULPRIT_SPRITE = "sprites/culprit.png";
 
