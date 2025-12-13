@@ -5,7 +5,6 @@ import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.elements.Player;
-import com.t11g04.cluedo.model.game.elements.Wall;
 
 import java.io.IOException;
 import java.util.List;
@@ -13,15 +12,11 @@ import com.t11g04.cluedo.model.game.elements.Culprit;
 
 
 public class ArenaViewer {
-<<<<<<< HEAD
-    private static final int HUD_HEIGHT = 2;
-=======
     private static final int HUD_HEIGHT = 2;
     private static final String DETECTIVE_SPRITE = "sprites/detective.png";
     private static final String CULPRIT_SPRITE = "sprites/culprit.png";
 
     private boolean useSprites = true;
->>>>>>> main
 
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
