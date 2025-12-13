@@ -11,7 +11,11 @@ public class HUDViewer {
 
         drawBackground(gui);
         gui.drawText(2, 1, "Steps: " + steps, "#FFFFFF");
-        gui.drawText(20, 1, "Clues: " + cluesCollected + "/" + totalClues, "#FFFFFF");
+        if(cluesCollected == totalClues){
+            gui.drawText(20, 1, "Clues: " + cluesCollected + "/" + totalClues, "#00FF00");
+        } else{
+            gui.drawText(20, 1, "Clues: " + cluesCollected + "/" + totalClues, "#FFFFFF");
+        }
         gui.drawText(40, 1, "Press 'N' for Notebook", "#AAAAAA");
         gui.drawText(65, 1, "Press 'A' to Accuse", "#AAAAAA");
     }
