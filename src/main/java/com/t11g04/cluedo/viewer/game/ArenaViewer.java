@@ -10,7 +10,7 @@ import com.t11g04.cluedo.model.game.elements.Culprit;
 
 
 public class ArenaViewer {
-    private static final int HUD_HEIGHT = 2;
+    private static final int HUD_HEIGHT = 3;
 
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
