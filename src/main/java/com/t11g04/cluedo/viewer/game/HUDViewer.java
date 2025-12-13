@@ -4,25 +4,87 @@ import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.game.Arena;
 
 public class HUDViewer {
+    private static final int HUD_WIDTH = 100;
+
     public void draw(GUI gui, Arena arena) {
         int cluesCollected = arena.getNotebook().getSeenCards().size();
         int totalClues = arena.getScatteredClues().size() + 3;
         int steps = arena.getPlayer().getStepsTaken();
 
-        drawBackground(gui);
-        gui.drawText(2, 1, "Steps: " + steps, "#FFFFFF");
-        if(cluesCollected == totalClues){
-            gui.drawText(20, 1, "Clues: " + cluesCollected + "/" + totalClues, "#00FF00");
-        } else{
-            gui.drawText(20, 1, "Clues: " + cluesCollected + "/" + totalClues, "#FFFFFF");
-        }
-        gui.drawText(40, 1, "Press 'N' for Notebook", "#AAAAAA");
-        gui.drawText(65, 1, "Press 'A' to Accuse", "#AAAAAA");
+        drawTopBorder(gui);
+        drawMainHUD(gui, steps, cluesCollected, totalClues);
+        drawBottomBorder(gui);
     }
 
-    private void drawBackground(GUI gui) {
-        for (int x = 0; x < 100; x++) {
-            gui.drawText(x, 0, " ", "#000000");
+    private void drawTopBorder(GUI gui) {
+        gui.drawText(0, 0, "╔", "#FFD700");
+        gui.drawText(1, 0, "═══", "#FFD700");
+        gui.drawText(4, 0, " 🔍 MURDER MYSTERY ", "#FFD700");
+        gui.drawText(23, 0, "═══", "#FFD700");
+        for (int x = 26; x < HUD_WIDTH - 1; x++) {
+            gui.drawText(x, 0, "═", "#FFD700");
         }
+        gui.drawText(HUD_WIDTH - 1, 0, "╗", "#FFD700");
+    }
+
+    private void drawMainHUD(GUI gui, int steps, int cluesCollected, int totalClues) {
+        gui.drawText(0, 1, "║", "#FFD700");
+
+        // Steps
+        String stepsText = String.format("Steps: %d", steps);
+        gui.drawText(2, 1, stepsText, getStepsColor(steps));
+
+        gui.drawText(18, 1, "│", "#666666");
+
+        // Clues
+        String cluesText = String.format("Clues: %d/%d", cluesCollected, totalClues);
+        String cluesColor = (cluesCollected == totalClues) ? "#00FF00" : "#FFFFFF";
+        gui.drawText(20, 1, cluesText, cluesColor);
+
+        // Progress Bar for clues
+        String progressBar = createProgressBar(cluesCollected, totalClues, 10);
+        gui.drawText(35, 1, progressBar, cluesColor);
+
+        gui.drawText(48, 1, "│", "#666666");
+
+        // Controls
+        gui.drawText(50, 1, "[N]", "#00FFFF");
+        gui.drawText(53, 1, "otebook", "#AAAAAA");
+
+        gui.drawText(63, 1, "[A]", "#00FFFF");
+        gui.drawText(66, 1, "ccuse", "#AAAAAA");
+
+        for (int x = 86; x < HUD_WIDTH - 1; x++) {
+            gui.drawText(x, 1, " ", "#000000");
+        }
+
+        gui.drawText(HUD_WIDTH - 1, 1, "║", "#FFD700");
+    }
+
+    private void drawBottomBorder(GUI gui) {
+        gui.drawText(0, 2, "╚", "#FFD700");
+        for (int x = 1; x < HUD_WIDTH - 1; x++) {
+            gui.drawText(x, 2, "═", "#FFD700");
+        }
+        gui.drawText(HUD_WIDTH - 1, 2, "╝", "#FFD700");
+    }
+
+    private String createProgressBar(int current, int total, int barLength) {
+        int filled = (int) Math.round((double) current / total * barLength);
+        StringBuilder bar = new StringBuilder("[");
+        for (int i = 0; i < barLength; i++) {
+            if (i < filled) {
+                bar.append("█");  
+            } else {
+                bar.append("░");  
+            }
+        }
+        bar.append("]");
+        return bar.toString();
+    }
+    
+    private String getStepsColor(int steps) {
+        // In case we want to add a step limit, it's prepared for that
+        return "#FFFFFF";
     }
 }
