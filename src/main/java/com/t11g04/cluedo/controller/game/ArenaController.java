@@ -13,6 +13,10 @@ import com.t11g04.cluedo.states.MenuState;
 import com.t11g04.cluedo.states.NotebookState;
 import com.t11g04.cluedo.model.menu.Accusation;
 import com.t11g04.cluedo.states.AccusationState;
+import com.t11g04.cluedo.model.game.elements.Culprit;
+import com.t11g04.cluedo.model.game.CulpritPathfinder;
+import com.t11g04.cluedo.states.LoseState;
+
 
 import java.io.IOException;
 import java.util.List;
@@ -59,6 +63,8 @@ public class ArenaController {
         if (key.getKeyType() == KeyType.ArrowRight) {
             movePlayer(arena.getPlayer().getPosition().getRight());
         }
+
+        updateCulprit(game);
     }
 
     private void checkClueCollection() {
@@ -81,6 +87,21 @@ public class ArenaController {
             arena.getPlayer().setPosition(position);
             arena.getPlayer().incrementSteps();
             checkClueCollection();
+        }
+    }
+
+    private void updateCulprit(Game game){
+        Culprit culprit = arena.getCulprit();
+        if (culprit == null) return;
+        if (!culprit.shouldMove()) return;
+
+        Position from = culprit.getPosition();
+        Position target = arena.getPlayer().getPosition();
+        Position next = CulpritPathfinder.getNextStepTowardsPlayer(arena, from, target);
+        culprit.setPosition(next);
+
+        if (next.equals(arena.getPlayer().getPosition())){
+            game.setState(new LoseState(arena.getSolution()));
         }
     }
 }

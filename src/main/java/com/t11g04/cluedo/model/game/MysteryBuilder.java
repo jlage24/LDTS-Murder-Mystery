@@ -1,12 +1,33 @@
 package com.t11g04.cluedo.model.game;
 
+import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.items.*;
+import com.t11g04.cluedo.model.game.elements.Culprit;
+import com.t11g04.cluedo.model.game.elements.Player;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Arrays;
+import java.util.Random;
 
 public class MysteryBuilder {
+    private void placeCulprit(Arena arena){
+        Random random = new Random();
+        Position pos;
+        int tries = 0;
+
+        do {
+            int x = random.nextInt(arena.getWidth());
+            int y = random.nextInt(arena.getHeight());
+            pos = new Position(x, y);
+            tries++;
+        } while ((!arena.isEmpty(pos) || pos.equals(arena.getPlayer().getPosition())) && tries < 100);
+
+        int moveCooldown = 3;
+        arena.setCulprit(new Culprit(pos.getX(), pos.getY(), moveCooldown));
+    }
+
+
     public static void configureArena(Arena arena){
         // Prepare decks
         List<Suspect> suspects = new ArrayList<>(Arrays.asList(Suspect.values()));
@@ -47,5 +68,7 @@ public class MysteryBuilder {
 
         // Store the REST as Scattered Clues (to be placed on map later)
         arena.setScatteredClues(innocentCards);
+
+        new MysteryBuilder().placeCulprit(arena);
     }
 }
