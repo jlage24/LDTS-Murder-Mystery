@@ -25,9 +25,4 @@ public enum Difficulty {
         int nextIndex = (this.ordinal() + 1) % values().length;
         return values()[nextIndex];
     }
-
-    public Difficulty previous(){
-        int prevIndex = (this.ordinal() - 1 + values().length) % values().length;
-        return values()[prevIndex];
-    }
 }

@@ -1,5 +1,7 @@
 package com.t11g04.cluedo.model.menu;
 
+import com.t11g04.cluedo.model.game.Difficulty;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,11 +9,22 @@ import java.util.List;
 public class Menu {
     private List<String> options = new ArrayList<>(); // list of options
     private int currentOption; // current option selected
+    private Difficulty selectedDifficulty = Difficulty.NORMAL;
 
     public Menu() throws IOException {
         options.add("Start");
+        options.add("Difficulty: Normal");
         options.add("Exit");
         this.currentOption = 0;
+    }
+
+    public Difficulty getSelectedDifficulty() {
+        return selectedDifficulty;
+    }
+
+    public void cycleDifficulty() {
+        selectedDifficulty = selectedDifficulty.next();
+        options.set(1, "Difficulty: " + selectedDifficulty.getDisplayName());
     }
 
     public void nextEntry() {
