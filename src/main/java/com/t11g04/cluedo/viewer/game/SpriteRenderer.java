@@ -40,4 +40,23 @@ public class SpriteRenderer {
         }
     }
 
-                }
+    private static BufferedImage loadSprite(String spritePath) throws IOException {
+        if (spriteCache.containsKey(spritePath)) {
+            return spriteCache.get(spritePath);
+        }
+
+        InputStream resourceStream = SpriteRenderer.class.getClassLoader().getResourceAsStream(spritePath);
+        if (resourceStream == null) {
+            throw new IOException("Sprite not found: " + spritePath);
+        }
+
+        BufferedImage sprite = ImageIO.read(resourceStream);
+        spriteCache.put(spritePath, sprite);
+
+        return sprite;
+    }
+
+    public static void clearCache() {
+        spriteCache.clear();
+    }
+}
