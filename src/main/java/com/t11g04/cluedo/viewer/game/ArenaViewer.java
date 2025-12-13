@@ -80,6 +80,19 @@ public class ArenaViewer {
     }
 
     private void drawCulprit(GUI gui, Culprit culprit) {
+        Position pos = new Position(
+                culprit.getPosition().getX(),
+                culprit.getPosition().getY() + HUD_HEIGHT
+        );
+
+        if (useSprites) {
+            try {
+                SpriteRenderer.drawSprite(gui.getTextGraphics(), pos, CULPRIT_SPRITE);
+                return;
+            } catch (IOException e) {
+                // Silence fallback for culprit
+            }
+        }
         gui.drawText(culprit.getPosition().getX(), culprit.getPosition().getY() + HUD_HEIGHT, "C", "#FF0000");
     }
 }
