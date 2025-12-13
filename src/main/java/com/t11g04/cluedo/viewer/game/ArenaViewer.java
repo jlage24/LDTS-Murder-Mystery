@@ -63,6 +63,6 @@ public class ArenaViewer {
     }
 
     private void drawCulprit(GUI gui, Culprit culprit) {
-        gui.drawText(culprit.getPosition().getX(), culprit.getPosition().getY() + HUD_HEIGHT, "☠", "#FF0000");
+        gui.drawText(culprit.getPosition().getX(), culprit.getPosition().getY() + HUD_HEIGHT, "C", "#FF0000");
     }
 }

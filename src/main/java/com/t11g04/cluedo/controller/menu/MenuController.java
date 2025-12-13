@@ -39,14 +39,17 @@ public class MenuController {
 
                         // Add the Player manually for now
                         arena.setPlayer(new Player(5, 5));
-                        MysteryBuilder.configureArena(arena);
+                        MysteryBuilder.configureArena(arena, model.getSelectedDifficulty());
                         Distributor.scatterClues(arena);
                         game.setState(new GameState(arena));
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
                 }
-                if (model.isSelected(1)) {
+                else if (model.isSelected(1)) {
+                    model.cycleDifficulty();
+                }
+                else if (model.isSelected(2)) {
                     game.setState(null); // this terminates the game
                 }
                 break;

@@ -27,7 +27,7 @@ public class LanternaGUI implements GUI {
         // Create a terminal window
         try {
             // Load font
-            URL resource = getClass().getClassLoader().getResource("fonts/CourierPrime-Regular.ttf");
+            URL resource = getClass().getClassLoader().getResource("fonts/JetBrainsMono-Regular.ttf");
             if (resource == null) {
                 throw new IOException("Font file not found!");
             }
