@@ -6,14 +6,20 @@ import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.elements.Player;
 import com.t11g04.cluedo.model.game.elements.Wall;
 import java.util.List;
+import com.t11g04.cluedo.model.game.elements.Culprit;
+
 
 public class ArenaViewer {
     private static final int HUD_HEIGHT = 2;
 
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
-        drawPlayer(gui, arena.getPlayer());
         drawClues(gui, arena.getClues());
+        if (arena.getCulprit() != null){
+            drawCulprit(gui, arena.getCulprit());
+        }
+        drawPlayer(gui, arena.getPlayer());
+
     }
 
     private void drawMap(GUI gui, Arena arena) {
@@ -54,5 +60,9 @@ public class ArenaViewer {
                     "#FFFF00"
             );
         }
+    }
+
+    private void drawCulprit(GUI gui, Culprit culprit) {
+        gui.drawText(culprit.getPosition().getX(), culprit.getPosition().getY() + HUD_HEIGHT, "C", "#FF0000");
     }
 }
