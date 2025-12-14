@@ -12,7 +12,7 @@
 █                          █                                        █                              █
 █       DINING ROOM        █                                        █        BILLIARD ROOM         █
 █                          █                                        █                              █
-█                                        Murder Mystery                                             █
+█                                        Murder Mystery                                            █
 █                          █         A Cluedo Inspired Game         █                              █
 █                          █                                        █                              █
 ████████████████   █████████                                        ███████████████   ██████████████

@@ -6,6 +6,7 @@ import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
 import com.googlecode.lanterna.input.KeyStroke;
+import com.t11g04.cluedo.model.game.Difficulty;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.items.Card;
 import com.t11g04.cluedo.model.menu.Menu;
@@ -86,6 +87,7 @@ public class ArenaController {
         if (arena.isEmpty(position)) {
             arena.getPlayer().setPosition(position);
             arena.getPlayer().incrementSteps();
+            arena.onPlayerMoved();
             checkClueCollection();
         }
     }
@@ -94,6 +96,10 @@ public class ArenaController {
         Culprit culprit = arena.getCulprit();
         if (culprit == null) return;
         if (!culprit.shouldMove()) return;
+
+        if (arena.getDifficulty() == Difficulty.HARD) {
+            if (!arena.culpritShouldMoveNow()) return;
+        }
 
         Position from = culprit.getPosition();
         Position target = arena.getPlayer().getPosition();
@@ -104,4 +110,7 @@ public class ArenaController {
             game.setState(new LoseState(arena.getSolution()));
         }
     }
+
+
+
 }

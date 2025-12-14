@@ -2,6 +2,7 @@ package com.t11g04.cluedo.controller.menu;
 
 import com.googlecode.lanterna.input.KeyStroke;
 import com.t11g04.cluedo.Game;
+import com.t11g04.cluedo.model.game.Difficulty;
 import com.t11g04.cluedo.model.game.Distributor;
 import com.t11g04.cluedo.model.game.MysteryBuilder;
 import com.t11g04.cluedo.model.game.arena.LoaderArenaBuilder;
@@ -37,8 +38,10 @@ public class MenuController {
             case Enter:
                 if (model.isSelected(0)) {
                     try {
+                        Difficulty diff = model.getSelectedDifficulty();
                         // Load the map
-                        Arena arena = new LoaderArenaBuilder("map").createArena();
+                        LoaderArenaBuilder builder = new LoaderArenaBuilder("map", diff);
+                        Arena arena = builder.createArena();
 
                         // Add the Player manually for now
                         arena.setPlayer(new Player(5, 5));
