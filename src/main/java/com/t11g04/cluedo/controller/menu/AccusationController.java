@@ -28,13 +28,13 @@ public class AccusationController {
         KeyStroke key = gui.getNextAction();
 
         if (key != null) {
-            if (key.getKeyType() == KeyType.ArrowUp) {
+            if (key.getKeyType() == KeyType.ArrowLeft) {
                 activeRow = (activeRow - 1 + 3) % 3;
-            } else if (key.getKeyType() == KeyType.ArrowDown) {
-                activeRow = (activeRow + 1) % 3;
-            } else if (key.getKeyType() == KeyType.ArrowLeft) {
-                changeSelection(-1);
             } else if (key.getKeyType() == KeyType.ArrowRight) {
+                activeRow = (activeRow + 1) % 3;
+            } else if (key.getKeyType() == KeyType.ArrowUp) {
+                changeSelection(-1);
+            } else if (key.getKeyType() == KeyType.ArrowDown) {
                 changeSelection(1);
             } else if (key.getKeyType() == KeyType.Enter) {
                 checkAccusation(game);
