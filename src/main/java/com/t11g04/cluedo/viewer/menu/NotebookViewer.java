@@ -54,9 +54,9 @@ public class NotebookViewer {
 
     private void drawTitle(GUI gui, int boxX, int titleY) {
         int titleX = boxX + 28;
-        gui.drawText(titleX, titleY, "╔═══════════════════════════════╗", "#FFD700");
-        gui.drawText(titleX, titleY + 1, "║   DETECTIVE'S NOTEBOOK        ║", "#FFD700");
-        gui.drawText(titleX, titleY + 2, "╚═══════════════════════════════╝", "#FFD700");
+        gui.drawText(titleX, titleY, "╔══════════════════════════════╗", "#FFD700");
+        gui.drawText(titleX, titleY + 1, "║     DETECTIVE'S NOTEBOOK     ║", "#FFD700");
+        gui.drawText(titleX, titleY + 2, "╚══════════════════════════════╝", "#FFD700");
     }
 
     private void drawProgress(GUI gui, int boxX, int y) {
@@ -64,9 +64,9 @@ public class NotebookViewer {
         int foundClues = model.getSeenCards().size();
 
         String progressText = String.format("Clues Found: %d / %d", foundClues, totalClues);
-        int progressX = boxX + 35;
+        int progressX = boxX + 33;
 
-        gui.drawText(progressX, y, progressText, "#FFFFFF");
+        gui.drawText(progressX + 2, y, progressText, "#FFFFFF");
 
         int barWidth = 30;
         int filled = (foundClues * barWidth) / totalClues;
