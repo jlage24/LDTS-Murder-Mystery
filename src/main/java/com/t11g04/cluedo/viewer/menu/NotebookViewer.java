@@ -55,12 +55,12 @@ public class NotebookViewer {
     private void drawTitle(GUI gui, int boxX, int titleY) {
         int titleX = boxX + 28;
         gui.drawText(titleX, titleY, "╔═══════════════════════════════╗", "#FFD700");
-        gui.drawText(titleX, titleY + 1, "║   DETECTIVE'S NOTEBOOK      ║", "#FFD700");
+        gui.drawText(titleX, titleY + 1, "║   DETECTIVE'S NOTEBOOK        ║", "#FFD700");
         gui.drawText(titleX, titleY + 2, "╚═══════════════════════════════╝", "#FFD700");
     }
 
     private void drawProgress(GUI gui, int boxX, int y) {
-        int totalClues = Suspect.values().length + Weapon.values().length + Room.values().length;
+        int totalClues = Suspect.values().length-1 + Weapon.values().length-1 + Room.values().length-1;
         int foundClues = model.getSeenCards().size();
 
         String progressText = String.format("Clues Found: %d / %d", foundClues, totalClues);
