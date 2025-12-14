@@ -1,6 +1,7 @@
 package com.t11g04.cluedo.model.game.arena;
 
 import com.t11g04.cluedo.model.game.Arena;
+import com.t11g04.cluedo.model.game.Difficulty;
 import com.t11g04.cluedo.model.game.elements.Wall;
 
 import java.io.BufferedReader;
@@ -11,9 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LoaderArenaBuilder extends ArenaBuilder {
-    private final List<String> lines;
+    private List<String> lines = new ArrayList<>();
 
-    public LoaderArenaBuilder(String level) throws IOException {
+    public LoaderArenaBuilder(String level, Difficulty difficulty) throws IOException {
+        super(difficulty);
         URL resource = getClass().getClassLoader().getResource("maps/" + level + ".txt");
         if (resource == null) throw new IOException("File not found");
 
@@ -52,8 +54,7 @@ public class LoaderArenaBuilder extends ArenaBuilder {
 
     @Override
     public Arena createArena() {
-        Arena arena = new Arena(getWidth(), getHeight());
-        arena.setWalls(createWalls());
+        Arena arena = super.createArena();
         arena.setMapLines(lines);
         return arena;
     }

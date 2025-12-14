@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ArenaTest {
     @Test
     void isEmpty() {
-        Arena arena = new Arena(10, 10);
+        Arena arena = new Arena(10, 10, Difficulty.NORMAL);
         arena.setWalls(Arrays.asList(new Wall(1, 1), new Wall(2, 2)));
 
         assertTrue(arena.isEmpty(new Position(0, 0))); // empty space

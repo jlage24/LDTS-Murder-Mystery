@@ -2,9 +2,11 @@ package com.t11g04.cluedo.viewer.game;
 
 import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.game.Arena;
+import com.t11g04.cluedo.model.game.Difficulty;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.elements.Player;
 import com.t11g04.cluedo.model.game.elements.Culprit;
+import com.t11g04.cluedo.model.game.elements.Potion;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,6 +17,7 @@ public class ArenaViewer {
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
         drawClues(gui, arena.getClues());
+        drawPotion(gui, arena);
         if (arena.getCulprit() != null){
             drawCulprit(gui, arena.getCulprit());
         }
@@ -70,4 +73,18 @@ public class ArenaViewer {
                 "#FF0000"
         );
     }
+
+    private void drawPotion(GUI gui, Arena arena) {
+        if (arena.getDifficulty() != Difficulty.HARD) return;
+        if (!arena.hasPotionOnMap()) return;
+
+        Potion potion = arena.getPotion();
+        gui.drawText(
+                potion.getPosition().getX(),
+                potion.getPosition().getY() + HUD_HEIGHT,
+                "P",
+                "#F527B4"
+        );
+    }
+
 }
