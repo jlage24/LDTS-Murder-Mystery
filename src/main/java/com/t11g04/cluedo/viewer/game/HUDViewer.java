@@ -19,7 +19,7 @@ public class HUDViewer {
     private void drawTopBorder(GUI gui) {
         gui.drawText(0, 0, "╔", "#FFD700");
         gui.drawText(1, 0, "═══", "#FFD700");
-        gui.drawText(4, 0, " 🔍 MURDER MYSTERY ", "#FFD700");
+        gui.drawText(4, 0, " [!]MURDER MYSTERY ", "#FFD700");
         gui.drawText(23, 0, "═══", "#FFD700");
         for (int x = 26; x < HUD_WIDTH - 1; x++) {
             gui.drawText(x, 0, "═", "#FFD700");
