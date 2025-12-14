@@ -103,9 +103,4 @@ public class LanternaGUI implements GUI {
     public KeyStroke getNextAction() throws IOException {
         return screen.pollInput();
     }
-
-    @Override
-    public TextGraphics getTextGraphics() {
-        return graphics;
-    }
 }

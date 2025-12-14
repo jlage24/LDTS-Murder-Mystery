@@ -1,22 +1,16 @@
 package com.t11g04.cluedo.viewer.game;
 
 import com.t11g04.cluedo.gui.GUI;
-import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.elements.Player;
+import com.t11g04.cluedo.model.game.elements.Culprit;
 
 import java.io.IOException;
 import java.util.List;
-import com.t11g04.cluedo.model.game.elements.Culprit;
-
 
 public class ArenaViewer {
     private static final int HUD_HEIGHT = 3;
-    private static final String DETECTIVE_SPRITE = "sprites/detective.png";
-    private static final String CULPRIT_SPRITE = "sprites/culprit.png";
-
-    private boolean useSprites = true;
 
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
@@ -49,22 +43,12 @@ public class ArenaViewer {
     }
 
     private void drawPlayer(GUI gui, Player player) {
-        Position pos = new Position(
+        gui.drawText(
                 player.getPosition().getX(),
-                player.getPosition().getY() + HUD_HEIGHT
+                player.getPosition().getY() + HUD_HEIGHT,
+                "D",
+                "#00FF00"
         );
-
-        if (useSprites) {
-            try {
-                SpriteRenderer.drawSprite(gui.getTextGraphics(), pos, DETECTIVE_SPRITE);
-                return;
-            } catch (IOException e) {
-                System.err.println("Warning: Could not load detective sprite, using fallback");
-                useSprites = false;
-            }
-        }
-
-        gui.drawText(pos.getX(), pos.getY(), "D", "#FFD700");
     }
 
     private void drawClues(GUI gui, List<ClueItem> clues) {
@@ -79,19 +63,11 @@ public class ArenaViewer {
     }
 
     private void drawCulprit(GUI gui, Culprit culprit) {
-        Position pos = new Position(
+        gui.drawText(
                 culprit.getPosition().getX(),
-                culprit.getPosition().getY() + HUD_HEIGHT
+                culprit.getPosition().getY() + HUD_HEIGHT,
+                "C",
+                "#FF0000"
         );
-
-        if (useSprites) {
-            try {
-                SpriteRenderer.drawSprite(gui.getTextGraphics(), pos, CULPRIT_SPRITE);
-                return;
-            } catch (IOException e) {
-                // Silence fallback for culprit
-            }
-        }
-        gui.drawText(culprit.getPosition().getX(), culprit.getPosition().getY() + HUD_HEIGHT, "C", "#FF0000");
     }
 }
