@@ -41,7 +41,7 @@ public class ArenaController {
             return;
         }
 
-        if (key.getKeyType() == KeyType.Character && key.getCharacter() == 'q') {
+        if (key.getKeyType() == KeyType.Escape) {
             game.setState(new MenuState(new Menu()));
         }
 

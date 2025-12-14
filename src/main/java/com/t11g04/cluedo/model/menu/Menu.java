@@ -13,7 +13,9 @@ public class Menu {
 
     public Menu() throws IOException {
         options.add("Start");
+        options.add("Instructions");
         options.add("Difficulty: Normal");
+        options.add("Credits");
         options.add("Exit");
         this.currentOption = 0;
     }
@@ -24,7 +26,7 @@ public class Menu {
 
     public void cycleDifficulty() {
         selectedDifficulty = selectedDifficulty.next();
-        options.set(1, "Difficulty: " + selectedDifficulty.getDisplayName());
+        options.set(2, "Difficulty: " + selectedDifficulty.getDisplayName());
     }
 
     public void nextEntry() {
@@ -55,5 +57,9 @@ public class Menu {
 
     public int getNumberEntries() {
         return options.size(); // get the number of options
+    }
+
+    public int getCurrentOption() {
+        return currentOption;
     }
 }
