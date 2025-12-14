@@ -50,7 +50,7 @@ public class ArenaControllerTest {
 
     @Test
     public void testPlayerMoveUp() throws IOException{
-        Position startPos = new Position(5, 5);
+        Position startPos = Mockito.mock(Position.class);
         Position upPos = new Position(5, 4);
 
         Mockito.when(player.getPosition()).thenReturn(startPos);
