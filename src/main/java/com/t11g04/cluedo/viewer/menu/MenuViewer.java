@@ -15,7 +15,7 @@ public class MenuViewer {
     public void draw(GUI gui) {
         // Calculate center position for the box
         int boxWidth = 50;
-        int boxHeight = 32;
+        int boxHeight = 34;
         int boxX = (TERM_WIDTH - boxWidth) / 2;  // = 25
         int boxY = (TERM_HEIGHT - boxHeight) / 2; // = 9
 
@@ -27,7 +27,7 @@ public class MenuViewer {
 
         // Draw subtitle
         int subtitleX = boxX + (boxWidth - 28) / 2;
-        gui.drawText(subtitleX, boxY + 10, "A Cluedo inspired game", "#888888");
+        gui.drawText(subtitleX, boxY + 10, "A Cluedo Inspired Game", "#888888");
 
         // Draw separator
         gui.drawText(boxX + 2, boxY + 12, repeat("─", boxWidth - 4), "#555555");
@@ -36,10 +36,10 @@ public class MenuViewer {
         drawMenuOptions(gui, boxX, boxY + 14);
 
         // Draw separator
-        gui.drawText(boxX + 2, boxY + 22, repeat("─", boxWidth - 4), "#555555");
-        drawInstructions(gui, boxX + 8, boxY + 24);
-        if (model.isSelected(1)) {
-            drawDifficultyHint(gui, boxX + 2, boxY + 28);
+        gui.drawText(boxX + 2, boxY + 24, repeat("─", boxWidth - 4), "#555555");
+        drawInstructions(gui, boxX + 8, boxY + 26);
+        if (model.isSelected(2)) {
+            drawDifficultyHint(gui, boxX + 2, boxY + 30);
         }
     }
 

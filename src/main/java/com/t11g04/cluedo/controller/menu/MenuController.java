@@ -6,10 +6,13 @@ import com.t11g04.cluedo.model.game.Distributor;
 import com.t11g04.cluedo.model.game.MysteryBuilder;
 import com.t11g04.cluedo.model.game.arena.LoaderArenaBuilder;
 import com.t11g04.cluedo.model.menu.Menu;
+import com.t11g04.cluedo.states.CreditsState;
 import com.t11g04.cluedo.states.GameState;
 import com.t11g04.cluedo.model.game.Arena;
 import com.t11g04.cluedo.model.game.elements.Wall;
 import com.t11g04.cluedo.model.game.elements.Player;
+import com.t11g04.cluedo.states.InstructionsState;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -45,11 +48,13 @@ public class MenuController {
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                }
-                else if (model.isSelected(1)) {
+                } else if (model.isSelected(1)) {
+                    game.setState(new InstructionsState());
+                } else if (model.isSelected(2)) {
                     model.cycleDifficulty();
-                }
-                else if (model.isSelected(2)) {
+                } else if (model.isSelected(3)) {
+                    game.setState(new CreditsState());
+                } else if (model.isSelected(4)) {
                     game.setState(null); // this terminates the game
                 }
                 break;
