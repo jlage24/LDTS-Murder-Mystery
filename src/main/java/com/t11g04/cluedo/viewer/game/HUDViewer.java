@@ -1,12 +1,13 @@
 package com.t11g04.cluedo.viewer.game;
 
 import com.t11g04.cluedo.gui.GUI;
+import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
 
 public class HUDViewer {
     private static final int HUD_WIDTH = 100;
 
-    public void draw(GUI gui, Arena arena) {
+    public void draw(GUI gui, Arena arena, long frameCount) {
         int cluesCollected = arena.getNotebook().getSeenCards().size();
         int totalClues = arena.getScatteredClues().size() + 3;
         int steps = arena.getPlayer().getStepsTaken();
@@ -14,6 +15,7 @@ public class HUDViewer {
         drawTopBorder(gui);
         drawMainHUD(gui, steps, cluesCollected, totalClues);
         drawBottomBorder(gui);
+        drawCulpritWarning(gui, arena, frameCount);
     }
 
     private void drawTopBorder(GUI gui) {
@@ -54,11 +56,42 @@ public class HUDViewer {
         gui.drawText(63, 1, "[A]", "#00FFFF");
         gui.drawText(66, 1, "ccuse", "#AAAAAA");
 
-        for (int x = 86; x < HUD_WIDTH - 1; x++) {
+        gui.drawText(74, 1, "[I]", "#00FFFF");
+        gui.drawText(77, 1, "nfo", "#AAAAAA");
+
+        for (int x = 82; x < HUD_WIDTH - 1; x++) {
             gui.drawText(x, 1, " ", "#000000");
         }
 
         gui.drawText(HUD_WIDTH - 1, 1, "║", "#FFD700");
+    }
+
+    private void drawCulpritWarning(GUI gui, Arena arena, long frame) {
+        if (arena.getCulprit() == null) return;
+        int distance = calculateDistance(
+                arena.getPlayer().getPosition(),
+                arena.getCulprit().getPosition()
+        );
+        String message;
+        String color;
+        if (distance <= 3) {
+            message = "⚠ ⚠ CULPRIT NEARBY! ⚠ ⚠";
+            color = (frame / 20) % 2 == 0 ? "#FF0000" : "#FFFFFF";
+        } else if (distance <= 6) {
+            message = "⚠ Footsteps nearby...";
+            color = "#FF8800";
+        } else if (distance <= 10) {
+            message = "Something feels off...";
+            color = "#FFD700";
+        } else {
+            return;
+        }
+        int x = (HUD_WIDTH - message.length()) / 2;
+        gui.drawText(x, 3, message, color);
+    }
+
+    private int calculateDistance(Position p1, Position p2) {
+        return Math.abs(p1.getX() - p2.getX()) + Math.abs(p1.getY() - p2.getY());
     }
 
     private void drawBottomBorder(GUI gui) {
@@ -74,15 +107,15 @@ public class HUDViewer {
         StringBuilder bar = new StringBuilder("[");
         for (int i = 0; i < barLength; i++) {
             if (i < filled) {
-                bar.append("█");  
+                bar.append("█");
             } else {
-                bar.append("░");  
+                bar.append("░");
             }
         }
         bar.append("]");
         return bar.toString();
     }
-    
+
     private String getStepsColor(int steps) {
         // In case we want to add a step limit, it's prepared for that
         return "#FFFFFF";

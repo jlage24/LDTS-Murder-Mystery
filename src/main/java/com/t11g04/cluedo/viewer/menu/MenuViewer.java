@@ -3,16 +3,32 @@ package com.t11g04.cluedo.viewer.menu;
 import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.menu.Menu;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 public class MenuViewer {
     private final Menu model;
     private static final int TERM_WIDTH = 100;
     private static final int TERM_HEIGHT = 50;
 
+    private final List<Particle> particles;
+    private final Random random;
+    private static final int MAX_PARTICLES = 50;
+
     public MenuViewer(Menu model) {
         this.model = model;
+        this.particles = new ArrayList<>();
+        this.random = new Random();
+
+        for (int i = 0; i < MAX_PARTICLES; i++) {
+            particles.add(new Particle(random.nextInt(TERM_WIDTH), random.nextInt(TERM_HEIGHT), random));
+        }
     }
 
     public void draw(GUI gui) {
+        updateAndDrawParticles(gui);
+
         // Calculate center position for the box
         int boxWidth = 50;
         int boxHeight = 34;
@@ -40,6 +56,19 @@ public class MenuViewer {
         drawInstructions(gui, boxX + 8, boxY + 26);
         if (model.isSelected(2)) {
             drawDifficultyHint(gui, boxX + 2, boxY + 30);
+        }
+    }
+
+    private void updateAndDrawParticles(GUI gui) {
+        for (Particle p : particles) {
+            int boxX = (TERM_WIDTH - 50) / 2;
+            int boxY = (TERM_HEIGHT - 34) / 2;
+            boolean outsideBox = p.x < boxX || p.x > boxX + 50 ||
+                    p.y < boxY || p.y > boxY + 34;
+            if (outsideBox) {
+                gui.drawText(p.x, p.y, p.symbol, p.color);
+            }
+            p.update();
         }
     }
 
@@ -96,10 +125,10 @@ public class MenuViewer {
     private void drawDifficultyHint(GUI gui, int x, int y) {
         String hint = getDifficultyDescription();
         int width = 46;
-        gui.drawText(x, y, "╔" + repeat("═", width - 2) + "╗", "#00FF00");
-        gui.drawText(x, y + 1, "║ " + centerText(hint, width - 4) + " ║", "#00FF00");
-        gui.drawText(x, y + 2, "║ " + centerText("Press ENTER to cycle difficulty", width - 4) + " ║", "#00FF00");
-        gui.drawText(x, y + 3, "╚" + repeat("═", width - 2) + "╝", "#00FF00");
+        gui.drawText(x, y, "╔" + repeat("═", width - 2) + "╗", "#FF0000");
+        gui.drawText(x, y + 1, "║ " + centerText(hint, width - 4) + " ║", "#FF0000");
+        gui.drawText(x, y + 2, "║ " + centerText("Press ENTER to cycle difficulty", width - 4) + " ║", "#FF0000");
+        gui.drawText(x, y + 3, "╚" + repeat("═", width - 2) + "╝", "#FF0000");
     }
 
     private String getDifficultyDescription() {
@@ -109,7 +138,7 @@ public class MenuViewer {
             case "NORMAL":
                 return "Balanced challenge for detectives";
             case "HARD":
-                return "Probably impossible, but feel free to try!";
+                return "Almost impossible, but feel free to try!";
             default:
                 return "Choose your challenge level";
         }
@@ -131,5 +160,35 @@ public class MenuViewer {
             sb.append(str);
         }
         return sb.toString();
+    }
+
+    private static class Particle {
+        int x, y;
+        String symbol;
+        String color;
+        int speed;
+        Random random;
+
+        private static final String[] SYMBOLS = {"·", ".", ",", "'"};
+        private static final String[] COLORS = {"#FF0000", "#8B0000", "#FF3B30"};
+
+        public Particle(int x, int y, Random random) {
+            this.x = x;
+            this.y = y;
+            this.random = random;
+            this.symbol = SYMBOLS[random.nextInt(SYMBOLS.length)];
+            this.color = COLORS[random.nextInt(COLORS.length)];
+            this.speed = 1 + random.nextInt(2);
+        }
+
+        public void update() {
+            y += speed;
+            if (y >= TERM_HEIGHT) {
+                y = 0;
+                x = random.nextInt(TERM_WIDTH);
+                symbol = SYMBOLS[random.nextInt(SYMBOLS.length)];
+                color = COLORS[random.nextInt(COLORS.length)];
+            }
+        }
     }
 }

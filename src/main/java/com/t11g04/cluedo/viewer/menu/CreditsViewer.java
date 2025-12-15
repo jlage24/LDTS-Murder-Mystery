@@ -15,16 +15,16 @@ public class CreditsViewer {
 
         // Title
         int titleX = boxX + 20;
-        gui.drawText(titleX, boxY + 2, "══════════════════", "#FFD700");
-        gui.drawText(titleX, boxY + 3, "      CREDITS     ", "#FFD700");
-        gui.drawText(titleX, boxY + 4, "══════════════════", "#FFD700");
+        gui.drawText(titleX, boxY + 2, "╔════════════════╗", "#FFD700");
+        gui.drawText(titleX, boxY + 3, "║     CREDITS    ║", "#FFD700");
+        gui.drawText(titleX, boxY + 4, "╚════════════════╝", "#FFD700");
         int y = boxY + 7;
         int centerX = boxX + 15;
 
         // Game title
-        gui.drawText(centerX, y, "MURDER MYSTERY", "#FFD700");
+        gui.drawText(centerX + 7, y, "MURDER MYSTERY", "#FFD700");
         y++;
-        gui.drawText(centerX - 3, y, "A Cluedo Inspired Game", "#AAAAAA");
+        gui.drawText(centerX + 3, y, "A Cluedo Inspired Game", "#AAAAAA");
         y += 3;
 
         // Team
