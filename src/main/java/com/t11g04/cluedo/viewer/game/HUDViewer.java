@@ -3,6 +3,7 @@ package com.t11g04.cluedo.viewer.game;
 import com.t11g04.cluedo.gui.GUI;
 import com.t11g04.cluedo.model.Position;
 import com.t11g04.cluedo.model.game.Arena;
+import com.t11g04.cluedo.model.game.CulpritPathfinder;
 
 public class HUDViewer {
     private static final int HUD_WIDTH = 100;
@@ -68,19 +69,21 @@ public class HUDViewer {
 
     private void drawCulpritWarning(GUI gui, Arena arena, long frame) {
         if (arena.getCulprit() == null) return;
-        int distance = calculateDistance(
-                arena.getPlayer().getPosition(),
-                arena.getCulprit().getPosition()
+        int distance = CulpritPathfinder.getPathDistance(
+                arena,
+                arena.getCulprit().getPosition(),
+                arena.getPlayer().getPosition()
         );
+        if (distance == -1) return;
         String message;
         String color;
-        if (distance <= 3) {
+        if (distance <= 5) {
             message = "⚠ ⚠ CULPRIT NEARBY! ⚠ ⚠";
             color = (frame / 20) % 2 == 0 ? "#FF0000" : "#FFFFFF";
-        } else if (distance <= 6) {
+        } else if (distance <= 10) {
             message = "⚠ Footsteps nearby...";
             color = "#FF8800";
-        } else if (distance <= 10) {
+        } else if (distance <= 15) {
             message = "Something feels off...";
             color = "#FFD700";
         } else {
@@ -88,10 +91,6 @@ public class HUDViewer {
         }
         int x = (HUD_WIDTH - message.length()) / 2;
         gui.drawText(x, 3, message, color);
-    }
-
-    private int calculateDistance(Position p1, Position p2) {
-        return Math.abs(p1.getX() - p2.getX()) + Math.abs(p1.getY() - p2.getY());
     }
 
     private void drawBottomBorder(GUI gui) {
