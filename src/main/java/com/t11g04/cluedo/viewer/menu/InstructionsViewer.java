@@ -52,6 +52,10 @@ public class InstructionsViewer {
         y++;
         gui.drawText(leftMargin, y, "- Avoid the culprit hunting you!", "#FF0000");
         y++;
+        gui.drawText(leftMargin, y, "- HARD: Potions appear every 30 steps if none is in", "#6A5BFF");
+        y++;
+        gui.drawText(leftMargin, y, "  the arena to slow down the culprit", "#6A5BFF");
+        y++;
         gui.drawText(leftMargin, y, "- Make your accusation (A) when ready", "#FFFFFF");
         y += 2;
 
