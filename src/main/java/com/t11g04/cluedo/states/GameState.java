@@ -16,6 +16,7 @@ public class GameState extends State<Arena>{
     private final ArenaViewer viewer;
     private final ArenaController controller;
     private final HUDViewer hudViewer;
+    private long frameCount = 0;
 
     public GameState(Arena arena){
         super(arena);
@@ -27,7 +28,8 @@ public class GameState extends State<Arena>{
     @Override
     public void step(Game game, GUI gui, long time) throws IOException{
         viewer.draw(gui, getModel());
-        hudViewer.draw(gui, getModel());
+        hudViewer.draw(gui, getModel(), frameCount);
         controller.step(game, gui, time);
+        frameCount++;
     }
 }

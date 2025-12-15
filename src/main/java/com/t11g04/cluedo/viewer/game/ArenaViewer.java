@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class ArenaViewer {
-    private static final int HUD_HEIGHT = 3;
+    private static final int HUD_HEIGHT = 4;
 
     public void draw(GUI gui, Arena arena){
         drawMap(gui, arena);
@@ -49,8 +49,8 @@ public class ArenaViewer {
         gui.drawText(
                 player.getPosition().getX(),
                 player.getPosition().getY() + HUD_HEIGHT,
-                "D",
-                "#00FF00"
+                "@",
+                "#E8F9FF"
         );
     }
 
@@ -69,7 +69,7 @@ public class ArenaViewer {
         gui.drawText(
                 culprit.getPosition().getX(),
                 culprit.getPosition().getY() + HUD_HEIGHT,
-                "C",
+                "X",
                 "#FF0000"
         );
     }
@@ -82,8 +82,8 @@ public class ArenaViewer {
         gui.drawText(
                 potion.getPosition().getX(),
                 potion.getPosition().getY() + HUD_HEIGHT,
-                "P",
-                "#F527B4"
+                "%",
+                "#6A5BFF"
         );
     }
 

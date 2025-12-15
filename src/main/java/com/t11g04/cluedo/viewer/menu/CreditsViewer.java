@@ -22,9 +22,9 @@ public class CreditsViewer {
         int centerX = boxX + 15;
 
         // Game title
-        gui.drawText(centerX, y, "MURDER MYSTERY", "#FFD700");
+        gui.drawText(centerX + 7, y, "MURDER MYSTERY", "#FFD700");
         y++;
-        gui.drawText(centerX - 3, y, "A Cluedo Inspired Game", "#AAAAAA");
+        gui.drawText(centerX + 3, y, "A Cluedo Inspired Game", "#AAAAAA");
         y += 3;
 
         // Team

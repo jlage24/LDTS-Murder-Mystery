@@ -125,10 +125,10 @@ public class MenuViewer {
     private void drawDifficultyHint(GUI gui, int x, int y) {
         String hint = getDifficultyDescription();
         int width = 46;
-        gui.drawText(x, y, "╔" + repeat("═", width - 2) + "╗", "#00FF00");
-        gui.drawText(x, y + 1, "║ " + centerText(hint, width - 4) + " ║", "#00FF00");
-        gui.drawText(x, y + 2, "║ " + centerText("Press ENTER to cycle difficulty", width - 4) + " ║", "#00FF00");
-        gui.drawText(x, y + 3, "╚" + repeat("═", width - 2) + "╝", "#00FF00");
+        gui.drawText(x, y, "╔" + repeat("═", width - 2) + "╗", "#FF0000");
+        gui.drawText(x, y + 1, "║ " + centerText(hint, width - 4) + " ║", "#FF0000");
+        gui.drawText(x, y + 2, "║ " + centerText("Press ENTER to cycle difficulty", width - 4) + " ║", "#FF0000");
+        gui.drawText(x, y + 3, "╚" + repeat("═", width - 2) + "╝", "#FF0000");
     }
 
     private String getDifficultyDescription() {
@@ -170,7 +170,7 @@ public class MenuViewer {
         Random random;
 
         private static final String[] SYMBOLS = {"·", ".", ",", "'"};
-        private static final String[] COLORS = {"#FF0000", "#8B0000"};
+        private static final String[] COLORS = {"#FF0000", "#8B0000", "#FF3B30"};
 
         public Particle(int x, int y, Random random) {
             this.x = x;
