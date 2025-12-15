@@ -15,9 +15,9 @@ public class InstructionsViewer {
 
         // Title
         int titleX = boxX + 18;
-        gui.drawText(titleX, boxY + 2, "═════════════════════════════", "#FFD700");
-        gui.drawText(titleX, boxY + 3, "         HOW TO PLAY         ", "#FFD700");
-        gui.drawText(titleX, boxY + 4, "═════════════════════════════", "#FFD700");
+        gui.drawText(titleX, boxY + 2, "╔═══════════════════════════╗", "#FFD700");
+        gui.drawText(titleX, boxY + 3, "║        HOW TO PLAY        ║", "#FFD700");
+        gui.drawText(titleX, boxY + 4, "╚═══════════════════════════╝", "#FFD700");
         int y = boxY + 7;
         int leftMargin = boxX + 5;
 

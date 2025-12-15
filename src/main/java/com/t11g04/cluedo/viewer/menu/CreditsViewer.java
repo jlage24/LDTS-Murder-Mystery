@@ -15,9 +15,9 @@ public class CreditsViewer {
 
         // Title
         int titleX = boxX + 20;
-        gui.drawText(titleX, boxY + 2, "══════════════════", "#FFD700");
-        gui.drawText(titleX, boxY + 3, "      CREDITS     ", "#FFD700");
-        gui.drawText(titleX, boxY + 4, "══════════════════", "#FFD700");
+        gui.drawText(titleX, boxY + 2, "╔════════════════╗", "#FFD700");
+        gui.drawText(titleX, boxY + 3, "║     CREDITS    ║", "#FFD700");
+        gui.drawText(titleX, boxY + 4, "╚════════════════╝", "#FFD700");
         int y = boxY + 7;
         int centerX = boxX + 15;
 
