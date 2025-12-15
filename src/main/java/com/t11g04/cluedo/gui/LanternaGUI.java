@@ -23,6 +23,12 @@ public class LanternaGUI implements GUI {
     private final Screen screen;
     private final TextGraphics graphics;
 
+    private static final int GAME_WIDTH = 100;
+    private static final int GAME_HEIGHT = 50;
+
+    private int offsetX = 0;
+    private int offsetY = 0;
+
     public LanternaGUI(int width, int height) throws IOException {
         // Create a terminal window
         try {
@@ -73,6 +79,8 @@ public class LanternaGUI implements GUI {
             this.screen.setCursorPosition(null); // no cursor needed
             this.screen.startScreen(); // the screen must be started
             this.screen.doResizeIfNecessary(); // resize screen if necessary
+
+            updateOffsets();
         } catch (Exception e) {
             throw new IOException("Failed to load custom font: " + e.getMessage(), e);
         }
@@ -81,11 +89,13 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawText(int x, int y, String text, String color) {
         graphics.setForegroundColor(TextColor.Factory.fromString(color));
-        graphics.putString(x, y, text);
+        graphics.putString(x + offsetX, y + offsetY, text);
     }
 
     @Override
     public void clear() {
+        screen.doResizeIfNecessary();
+        updateOffsets();
         screen.clear();
     }
 
@@ -102,5 +112,15 @@ public class LanternaGUI implements GUI {
     @Override
     public KeyStroke getNextAction() throws IOException {
         return screen.pollInput();
+    }
+
+    private void updateOffsets() {
+        TerminalSize termSize = screen.getTerminalSize();
+
+        int termWidth = termSize.getColumns();
+        int termHeight = termSize.getRows();
+
+        offsetX = Math.max(0, (termWidth - GAME_WIDTH) / 2);
+        offsetY = Math.max(0, (termHeight - GAME_HEIGHT) / 2);
     }
 }
