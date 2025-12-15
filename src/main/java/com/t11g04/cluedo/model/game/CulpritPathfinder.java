@@ -63,4 +63,45 @@ public class CulpritPathfinder {
         }
         return step;
     }
+
+    public static int getPathDistance(Arena arena, Position from, Position target) {
+        if (from.equals(target)) {
+            return 0;
+        }
+        int width = arena.getWidth();
+        int height = arena.getHeight();
+
+        boolean[][] visited = new boolean[height][width];
+        int[][] distance = new int[height][width];
+
+        Queue<Position> queue = new ArrayDeque<>();
+        queue.add(from);
+        visited[from.getY()][from.getX()] = true;
+        distance[from.getY()][from.getX()] = 0;
+
+        int[] dx = {0, 0, -1, 1};
+        int[] dy = {-1, 1, 0, 0};
+
+        while (!queue.isEmpty()) {
+            Position current = queue.poll();
+            if (current.equals(target)) {
+                return distance[current.getY()][current.getX()];
+            }
+
+            for (int dir = 0; dir < 4; dir++) {
+                int nx = current.getX() + dx[dir];
+                int ny = current.getY() + dy[dir];
+                Position next = new Position(nx, ny);
+
+                if (ny < 0 || ny >= height || nx < 0 || nx >= width) continue;
+                if (visited[ny][nx]) continue;
+                if (!arena.isEmpty(next) && !next.equals(target)) continue;
+
+                visited[ny][nx] = true;
+                distance[ny][nx] = distance[current.getY()][current.getX()] + 1;
+                queue.add(next);
+            }
+        }
+        return -1;
+    }
 }
