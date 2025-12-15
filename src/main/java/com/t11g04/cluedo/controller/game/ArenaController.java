@@ -10,13 +10,10 @@ import com.t11g04.cluedo.model.game.Difficulty;
 import com.t11g04.cluedo.model.game.elements.ClueItem;
 import com.t11g04.cluedo.model.game.items.Card;
 import com.t11g04.cluedo.model.menu.Menu;
-import com.t11g04.cluedo.states.MenuState;
-import com.t11g04.cluedo.states.NotebookState;
+import com.t11g04.cluedo.states.*;
 import com.t11g04.cluedo.model.menu.Accusation;
-import com.t11g04.cluedo.states.AccusationState;
 import com.t11g04.cluedo.model.game.elements.Culprit;
 import com.t11g04.cluedo.model.game.CulpritPathfinder;
-import com.t11g04.cluedo.states.LoseState;
 
 
 import java.io.IOException;
@@ -49,6 +46,12 @@ public class ArenaController {
         if (key.getKeyType() == KeyType.Character &&
                 (key.getCharacter() == 'a' || key.getCharacter() == 'A')) {
             game.setState(new AccusationState(new Accusation(), arena));
+            return;
+        }
+
+        if (key.getKeyType() == KeyType.Character &&
+                (key.getCharacter() == 'i' || key.getCharacter() == 'I')) {
+            game.setState(new InstructionsState(arena));
             return;
         }
 

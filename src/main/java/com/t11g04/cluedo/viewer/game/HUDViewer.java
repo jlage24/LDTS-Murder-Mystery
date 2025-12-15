@@ -54,7 +54,10 @@ public class HUDViewer {
         gui.drawText(63, 1, "[A]", "#00FFFF");
         gui.drawText(66, 1, "ccuse", "#AAAAAA");
 
-        for (int x = 86; x < HUD_WIDTH - 1; x++) {
+        gui.drawText(74, 1, "[I]", "#00FFFF");
+        gui.drawText(77, 1, "nfo", "#AAAAAA");
+
+        for (int x = 82; x < HUD_WIDTH - 1; x++) {
             gui.drawText(x, 1, " ", "#000000");
         }
 
