@@ -19,6 +19,7 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.pitest:pitest-junit5-plugin:1.2.1'
 }
 
 test {
@@ -41,6 +42,8 @@ jacocoTestReport {
 pitest {
     targetClasses = ['com.t11g04.cluedo.*']
     targetTests = ['com.t11g04.cluedo.*']
+    junit5PluginVersion = '1.2.1'
+    testPlugin = 'junit5'
     outputFormats = ['HTML', 'XML']
     timestampedReports = false
     mutators = ['DEFAULTS']
