@@ -44,7 +44,7 @@ public class LanternaGUI implements GUI {
             ge.registerFont(font);
 
             // Adjust font size
-            Font loadedFont = font.deriveFont(Font.PLAIN, 12f);
+            Font loadedFont = font.deriveFont(Font.PLAIN, 16f);
 
             // Create Font Configuration
             AWTTerminalFontConfiguration fontConfig =
