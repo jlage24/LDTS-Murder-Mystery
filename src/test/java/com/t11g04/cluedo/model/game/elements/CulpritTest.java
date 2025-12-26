@@ -25,5 +25,24 @@ public class CulpritTest {
         culprit.setPosition(newPos);
         assertEquals(newPos, culprit.getPosition());
     }
+
+    @Test
+    void testShouldMoveAfterCooldown() {
+        assertFalse(culprit.shouldMove());
+        assertFalse(culprit.shouldMove());
+        assertTrue(culprit.shouldMove());
+        assertFalse(culprit.shouldMove());
+    }
+
+    @Test
+    void testSetMoveCooldown() {
+        culprit.setMoveCooldown(5);
+        assertEquals(5, culprit.getMoveCooldown());
+    }
+
+    @Test
+    void testGetSymbol() {
+        assertEquals('C', culprit.getSymbol());
+    }
 }
 
