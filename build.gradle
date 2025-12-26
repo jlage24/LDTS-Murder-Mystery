@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'jacoco'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group = 'com.t11g04.cluedo'
@@ -35,4 +36,14 @@ jacocoTestReport {
         xml.required = true
         html.required = true
     }
+}
+
+pitest {
+    targetClasses = ['com.t11g04.cluedo.*']
+    targetTests = ['com.t11g04.cluedo.*']
+    outputFormats = ['HTML', 'XML']
+    timestampedReports = false
+    mutators = ['DEFAULTS']
+    threads = 4
+    verbose = true
 }
