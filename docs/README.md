@@ -1,94 +1,65 @@
-## LDTS_11_04 - Murder Mystery
+# LDTS_11_04 - Murder Mystery
 
-Murder Mystery is a terminal-based mystery game inspired by the classic board game Cluedo. Players take on the role of a detective navigating through a mansion to collect clues and solve a murder mystery. The game challenges players to identify the correct suspect, weapon, and room before making their final accusation.
+## Game Description
+
+Murder Mystery is a terminal-based mystery game inspired by the classic board game Cluedo. Players take on the role of a detective navigating through a mansion to collect clues and solve a murder mystery. The game features three difficulty levels where the culprit actively hunts the player, adding tension and urgency to the investigation. Players must identify the correct suspect, weapon, and room before being caught or making an incorrect accusation.
 
 This project was developed by *Diogo Afonso (up202406470@fe.up.pt)*, *João Lage (up202406458@fe.up.pt)*, and *João Maia (up202406371@fe.up.pt)* for LDTS 2025/26.
 
 ---
 
-### IMPLEMENTED FEATURES
-
-#### Core Gameplay
+## Implemented Features
 
 - **Arena Navigation** - The player can move through the mansion using arrow keys (↑↓←→), with collision detection preventing movement through walls.
-
 - **Clue Collection System** - Clues are scattered throughout the mansion as question marks (`?`). When the player walks over a clue, it is automatically collected and added to their notebook.
-
-- **Detective Notebook** - Press `N` to open the notebook, which displays all suspects, weapons, and rooms. Collected clues are marked with `[X]`, while undiscovered ones show `[ ]`.
-
+- **Detective Notebook** - Press `N` to open the notebook, which displays all suspects, weapons, and rooms in a tabbed interface. Collected clues are marked with `[X]`, while undiscovered ones show `[ ]`.
 - **Accusation System** - Press `A` to make your final accusation using a combination-lock style interface. Use arrow keys to navigate and select a suspect, weapon, and room, then press ENTER to submit.
-
-- **Win/Lose Conditions** - If your accusation matches the hidden solution, you win! Otherwise, the game reveals the correct answer and you lose.
-
-#### Technical Features
-
-- **State Pattern Implementation** - Seamless transitions between different game screens (Menu, Game, Notebook, Accusation, Win/Lose states).
-
-- **MVC Architecture** - Clear separation between game logic (Model), rendering (View), and input handling (Controller).
-
-- **Random Mystery Generation** - Each game generates a random solution and distributes clues throughout the mansion.
-
-#### Screenshots
-
-![Menu Screen](screenshots/old_menu.png)
-
-*Main menu with navigation options*
-
-![Game Arena](screenshots/old_arena.png)
-
-*Player exploring the mansion and collecting clues*
-
-![Detective Notebook](screenshots/old_notebook.png)
-
-*Notebook showing collected clues marked with [X]*
-
-![Accusation Screen](screenshots/old_accusation.png)
-
-*Making the final accusation*
-
-![Win Screen](screenshots/old_win.png)
-
-*You win!*
-
-![Lose Screen](screenshots/old_lose.png)
-
-*You lose...*
+- **Win/Lose Conditions** - If your accusation matches the hidden solution, you win the case! Otherwise, the game reveals the correct answer and you lose.
+- **Difficulty Levels** - Three difficulty modes (EASY, NORMAL, HARD) with different culprit speeds and behaviors, selectable from the main menu.
+- **Culprit Chase Mechanic** - The murderer actively hunts the player throughout the mansion using intelligent pathfinding. If caught, the player loses immediately.
+- **BFS Pathfinding AI** - The culprit uses Breadth-First Search algorithm to find optimal paths to chase the player through the mansion's corridors.
+- **Potion Mechanic (HARD Mode)** - Special potion items spawn on the map in HARD difficulty that temporarily slow down the culprit when collected.
+- **HUD with Proximity Warnings** - A heads-up display shows game statistics and warns the player when the culprit is getting dangerously close.
+- **In-Game Instructions** - Press `I` at any time during gameplay to view the instructions screen explaining controls and objectives.
+- **Credits Screen** - Displays team information and contributions.
+- **Animated Menu** - Main menu features animated blood particle effects for atmospheric presentation.
+- **Auto-Centered Display** - The game view automatically centers on screen for optimal visual experience.
+- **Random Mystery Generation** - Each game generates a random solution and distributes clues throughout the mansion using the Builder pattern.
 
 ---
 
-### PLANNED FEATURES
+## Planned Features
 
-The following features are planned for the final delivery:
-
-- **Detailed Mansion Map** - A proper Cluedo mansion layout with distinct rooms (Study, Hall, Lounge, Library, Dining Room, Billiard Room, Kitchen, Conservatory, Ballroom, Cellar).
-
-- **Culprit Chase Mechanic** - The murderer will actively hunt the player throughout the mansion. If caught, the player loses the game, adding tension and urgency to the investigation.
-
-- **Difficulty Levels** - Easy, Normal, and Hard modes with different culprit speeds, and optional constraints.
-
-- **Step Counter & Time Limit** - Track player movement and add optional step/time constraints for increased challenge.
-
-- **Enhanced UI** - A prettier visual experience, featuring a HUD displaying current statistics (steps taken, clues found, distance to culprit, etc.).
+All the planned features were successfully implemented.
 
 ---
 
-### DESIGN
+## Design
 
-#### STATE PATTERN FOR GAME SCREENS
+### General Structure
 
-**Problem in Context**
+#### Problem in Context
+The game needs to manage multiple distinct screens (Main Menu, Game Arena, Notebook, Accusation, Instructions, Credits, Win/Lose screens), each with its own rendering logic and input handling. Additionally, the game requires clear separation between data management, visual presentation, and user interaction to maintain code quality and testability.
 
-The game needs to switch between multiple different screens (Main Menu, Game Arena, Notebook, Accusation, Win Screen, Lose Screen), each with its own rendering logic and input handling. Having all this logic in a single class would violate the Single Responsibility Principle and create a massive, unmaintainable class.
+#### The Pattern
+We applied two main architectural patterns: the **Model-View-Controller (MVC)** pattern for separating concerns and the **State Pattern** for managing different game screens. MVC is an architectural pattern commonly used in GUI applications that divides the application into three interconnected components. The State Pattern is a behavioral design pattern that lets an object alter its behavior when its internal state changes.
 
-**The Pattern**
+#### Implementation
+Our implementation divides classes by responsibility: models store game data and business logic, controllers handle user input and update models, and viewers render the visual representation. Each game screen is represented as a distinct State subclass with its own `step()` method.
 
-We applied the **State Pattern**. This pattern allows different game screens to be represented as different state subclasses, each with their own `step()` method that handles rendering and input. The game can switch between states by simply changing which state object is active.
+<p align="center" justify="center">
+  <img src="diagrams/mvc_pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 1. Model-View-Controller pattern design</i></b>
+</p>
 
-**Implementation**
-
-The following figure shows how the pattern's roles were mapped to the application classes:
-
-![State Pattern Diagram](diagrams/state_pattern.png)
+<p align="center" justify="center">
+  <img src="diagrams/state_pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 2. State Pattern implementation</i></b>
+</p>
 
 These classes can be found in the following files:
 - [State.java](../src/main/java/com/t11g04/cluedo/states/State.java)
@@ -96,155 +67,164 @@ These classes can be found in the following files:
 - [GameState.java](../src/main/java/com/t11g04/cluedo/states/GameState.java)
 - [NotebookState.java](../src/main/java/com/t11g04/cluedo/states/NotebookState.java)
 - [AccusationState.java](../src/main/java/com/t11g04/cluedo/states/AccusationState.java)
+- [InstructionsState.java](../src/main/java/com/t11g04/cluedo/states/InstructionsState.java)
+- [CreditsState.java](../src/main/java/com/t11g04/cluedo/states/CreditsState.java)
 - [WinState.java](../src/main/java/com/t11g04/cluedo/states/WinState.java)
 - [LoseState.java](../src/main/java/com/t11g04/cluedo/states/LoseState.java)
 
-**Consequences**
+#### Consequences
+The use of these patterns in the current design allows the following benefits:
+- The several states that represent different game screens become explicit in the code, instead of relying on a series of flags.
+- Clear separation of concerns makes code easier to understand and maintain.
+- Each game screen has its own class with focused responsibilities (Single Responsibility Principle).
+- Adding new screens is straightforward without modifying existing code (Open/Closed Principle).
+- Models can be unit tested independently of rendering logic.
 
-Benefits:
-- Each game screen has its own class with focused responsibilities
-- Adding new screens (e.g., Settings, Pause Menu) is straightforward
-- State transitions are explicit and easy to follow
-- No complex conditional logic for determining which screen to show
+### Arena Builder
 
-Liabilities:
-- More classes to maintain (7 state classes)
-- Slight memory overhead from maintaining state objects
+#### Problem in Context
+Creating a game arena involves complex initialization: loading the map layout from a file, generating a random murder solution, distributing clues throughout the mansion, positioning the player and culprit, and ensuring consistency. Performing all this logic in the Arena constructor would violate the Single Responsibility Principle and make the constructor extremely complex and difficult to test.
 
----
+#### The Pattern
+We applied the **Builder Pattern** through the `ArenaBuilder` hierarchy. This creational design pattern allows constructing complex objects step-by-step and provides different implementations for creating arenas in various ways (loaded from files, randomly generated, etc.).
 
-#### MVC PATTERN FOR SEPARATION OF CONCERNS
+#### Implementation
+The `ArenaBuilder` is an abstract class that defines the construction interface, while `LoaderArenaBuilder` is a concrete implementation that reads map layouts from files. The `MysteryBuilder` helper class handles the random generation and distribution of clues on the built arena.
 
-**Problem in Context**
+<p align="center" justify="center">
+  <img src="diagrams/builder.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 3. Builder pattern for arena construction</i></b>
+</p>
 
-The game needs to handle three distinct responsibilities: managing game data (positions, clues, solution), rendering that data to the terminal, and processing user input. Mixing these concerns in single classes would create tight coupling and make testing difficult.
-
-**The Pattern**
-
-We applied the **Model-View-Controller (MVC)** pattern. This architectural pattern separates the application into three interconnected components:
-- **Model**: Holds game data and business logic
-- **View**: Renders the model to the screen
-- **Controller**: Handles user input and updates the model
-
-**Implementation**
-
-![MVC Diagram](diagrams/mvc_pattern.png)
-
-**Model Classes:**
-- [Arena.java](../src/main/java/com/t11g04/cluedo/model/game/Arena.java)
-- [Player.java](../src/main/java/com/t11g04/cluedo/model/game/elements/Player.java)
-- [Notebook.java](../src/main/java/com/t11g04/cluedo/model/game/Notebook.java)
-- [Solution.java](../src/main/java/com/t11g04/cluedo/model/game/Solution.java)
-
-**View Classes:**
-- [ArenaViewer.java](../src/main/java/com/t11g04/cluedo/viewer/game/ArenaViewer.java)
-- [NotebookViewer.java](../src/main/java/com/t11g04/cluedo/viewer/menu/NotebookViewer.java)
-- [MenuViewer.java](../src/main/java/com/t11g04/cluedo/viewer/menu/MenuViewer.java)
-
-**Controller Classes:**
-- [ArenaController.java](../src/main/java/com/t11g04/cluedo/controller/game/ArenaController.java)
-- [AccusationController.java](../src/main/java/com/t11g04/cluedo/controller/menu/AccusationController.java)
-
-**Consequences**
-
-Benefits:
-- Clear separation of concerns makes code easier to understand
-- Views can be changed without affecting game logic
-- Models can be unit tested independently of rendering
-- Multiple views could display the same model differently
-
-Liabilities:
-- More files and structure to navigate
-- May feel over-engineered for simple screens
-
----
-
-#### BUILDER PATTERN FOR MYSTERY GENERATION
-
-**Problem in Context**
-
-Creating a game arena involves complex initialization: generating a random solution, distributing clues, setting up the player, loading the map, and ensuring everything is consistent. Doing this in the Arena constructor would violate the Single Responsibility Principle and make the constructor extremely complex.
-
-**The Pattern**
-
-We applied the **Builder Pattern** through `MysteryBuilder` and `ArenaBuilder`. These classes encapsulate the complex construction logic and provide a clean interface for creating fully-initialized Arena objects.
-
-**Implementation**
-
-![Builder Diagram](diagrams/builder.png)
-
-These classes can be found in:
-- [MysteryBuilder.java](../src/main/java/com/t11g04/cluedo/model/game/MysteryBuilder.java)
+These classes can be found in the following files:
 - [ArenaBuilder.java](../src/main/java/com/t11g04/cluedo/model/game/arena/ArenaBuilder.java)
 - [LoaderArenaBuilder.java](../src/main/java/com/t11g04/cluedo/model/game/arena/LoaderArenaBuilder.java)
+- [MysteryBuilder.java](../src/main/java/com/t11g04/cluedo/model/game/MysteryBuilder.java)
 
-**Consequences**
+#### Consequences
+Benefits of applying the Builder pattern:
+- Complex construction logic is isolated and reusable.
+- Easy to create different types of arenas (random, loaded from file, procedurally generated).
+- Arena class stays simple and focused on its core responsibilities.
+- Construction steps can be deferred or run conditionally.
 
-Benefits:
-- Complex construction logic is isolated and reusable
-- Easy to create different types of arenas (random, loaded from file)
-- Arena class stays simple and focused on its core responsibilities
-- **Helper classes like `Distributor` can operate on the built arena**
+### GUI Abstraction Layer
 
-Liabilities:
-- Additional classes increase overall code volume
-- Builder interface must be carefully designed to remain flexible
+#### Problem in Context
+Directly using the Lanterna library throughout the codebase would create tight coupling between our game logic and a specific GUI framework. This violates the Dependency Inversion Principle (DIP) as high-level game modules would depend directly on the low-level Lanterna library.
+
+#### The Pattern
+We applied the **Facade Pattern** (conceptually) to create a simplified interface to the Lanterna subsystem. This structural design pattern provides a simple interface to a complex subsystem, allowing us to include only the features that really matter to our game.
+
+#### Implementation
+We created a `GUI` interface that defines only the methods our game needs, and `LanternaGUI` implements this interface using Lanterna internally.
+
+<p align="center" justify="center">
+  <img src="diagrams/gui_pattern.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 4. Facade pattern for GUI abstraction</i></b>
+</p>
+
+These classes can be found in the following files:
+- [GUI.java](../src/main/java/com/t11g04/cluedo/gui/GUI.java)
+- [LanternaGUI.java](../src/main/java/com/t11g04/cluedo/gui/LanternaGUI.java)
+
+#### Consequences
+- Isolates our code from the complexity of the Lanterna subsystem.
+- Promotes testability by allowing mock GUI implementations.
+- Makes it possible to replace Lanterna with another library in the future.
+
+### Strategy Pattern for Difficulty
+
+#### Problem in Context
+The game offers three difficulty levels (EASY, NORMAL, HARD) that alter gameplay behavior significantly. Implementing this with large conditional blocks would violate the Open/Closed Principle.
+
+#### The Pattern
+We applied the **Strategy Pattern** through the `Difficulty` enum. This allows difficulty-dependent behaviors (culprit speed, potion spawning) to be encapsulated.
+
+#### Implementation
+The `Difficulty` enum defines three levels, and game classes like `Arena` and `Culprit` check the current difficulty to adjust behavior dynamically.
+
+These classes can be found in the following files:
+- [Difficulty.java](../src/main/java/com/t11g04/cluedo/model/game/Difficulty.java)
 
 ---
 
-#### KNOWN CODE SMELLS
+## Known Code Smells
 
-##### 1. Large Class - Arena
-The `Arena` class has grown to handle many responsibilities: storing walls, managing the player, tracking clues, and holding the solution. This could be refactored by extracting some responsibilities into separate classes (e.g., a `ClueManager` or `GameState` class).
+Despite our efforts to maintain clean code, some code smells remain or were amplified by the new features:
 
-##### 2. Feature Envy - ArenaController
-The `ArenaController` frequently accesses and manipulates the internal state of `Arena` and `Player` objects. This suggests that some of the logic in the controller might belong in the model classes themselves.
+### Large Class - Arena
+The `Arena` class was already large, and with the addition of **Culprit**, **Potion**, and **Difficulty** management, it now handles even more responsibilities. It stores walls, manages the player and culprit entities, tracks clues/potions, holds the solution, and coordinates game state. **Refactoring:** This should be decomposed by extracting specific managers (e.g., `EntityManager` for moving characters, `ItemManager` for clues/potions).
 
-##### 3. Data Class - Position
-The `Position` class is essentially a data container with getters and navigation methods. While simple, it could potentially be made immutable to prevent unintended modifications.
+### Feature Envy - ArenaController
+The `ArenaController` frequently accesses and manipulates the internal state of `Arena`, `Player`, and now the **Culprit**. Logic regarding the culprit's interaction with the player and the application of potion effects is largely handled in the controller rather than inside the model entities. **Refactoring:** Move interaction and effect logic into the `Player` and `Culprit` classes themselves.
 
-##### 4. Primitive Obsession - Color Codes
-Colors are represented as strings (e.g., "#FFFFFF", "#FFD700") throughout the codebase. Creating a `Color` enum or class would make the code more type-safe and prevent typos.
+### Data Class - Position
+The `Position` class remains a data container with getters and simple navigation methods. With the new **pathfinding algorithm**, this class is used heavily but still lacks behavior of its own. **Refactoring:** Make `Position` immutable and perhaps add distance/adjacency logic directly to it.
+
+### Primitive Obsession - Color Codes
+Colors are still represented as strings (e.g., "#FFFFFF", "#FFD700") throughout the codebase. **Refactoring:** Create a `Color` enum or class to ensure type safety and centralized color management.
 
 ---
 
-### TESTING
+## Testing
 
-#### Test Coverage
+### Test Coverage
 
-To improve the reliability of our test suite, the team opted to include JaCoCo for code coverage reporting.
+To improve the reliability of our test suite, the team opted to include JaCoCo for code coverage reporting and PIT for mutation testing.
 
-![Test Coverage Report](test_coverage/test_coverage.png)
+**Test Results:** All 269 tests passing.
+**Coverage Summary:** 89% instruction coverage, 77% branch coverage.
 
-We have implemented unit tests for the core game logic:
-- **SolutionTest**: Verifies that accusation checking works correctly
-- **NotebookTest**: Tests clue collection and tracking
-- **AccusationTest**: Validates the accusation selection interface
-- **ArenaTest**: Tests collision detection and boundaries
-- **PositionTest**: Verifies position navigation methods
-- **MenuTest**: Tests menu navigation
-- **LoaderArenaBuilderTest**: Verifies that the arena loader works correctly
+### Screenshot of JaCoCo Coverage Report
 
-**Test Results:** 30 tests passing
+<p align="center" justify="center">
+  <img src="test_coverage/test_coverage_jacoco.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 5. JaCoCo code coverage report</i></b>
+</p>
 
-**Current Coverage:** 32% instruction coverage, 20% branch coverage
+### Mutation Testing
 
-#### How to Run Tests
+<p align="center" justify="center">
+  <img src="test_coverage/pitest.png"/>
+</p>
+<p align="center">
+  <b><i>Fig 6. Pitest mutation testing report</i></b>
+</p>
+
+### How to Run Tests
+
+To execute the unit tests and generate the coverage reports, run the following commands in the terminal:
+
+**Run Unit Tests:**
 
 ```bash
 ./gradlew test
 ```
 
-View the detailed report at: `build/reports/jacoco/test/html/index.html`
+**Generate Mutation Testing Report:**
+
+```bash
+./gradlew pitest
+```
+
+**View Reports:**
+- **JaCoCo Coverage:** `build/reports/jacoco/test/html/index.html`
+- **Pitest Mutation:** `build/reports/pitest/index.html`
 
 ---
 
-### SELF-EVALUATION
+## Self-Evaluation
 
-Work distribution across the team:
+The work was divided equally among the team members, with everyone contributing to the game's architecture, logic, and testing.
 
-- **Diogo Afonso**: 25% - Development of unit tests, contribution to core game logic, and support across several gameplay features.
-- **João Lage**: 50% - Core game architecture (State Pattern, MVC), implementation of the game loop, main model classes, controllers, UI/UX for multiple screens, major gameplay logic, and most documentation.
-- **João Maia**: 25% - UI/UX implementation for key game screens and contribution to interface refinement and usability improvements.
+- **Diogo Afonso**: 33.3% - Developed the potion system mechanics, implemented several game screens, and contributed to core game logic and collision detection.
+- **João Lage**: 33.3% - Worked on advanced game logic and architecture, implemented the HUD system and additional game screens, developed extensive unit tests and dealt with documentation.
+- **João Maia**: 33.3% - Implemented the culprit AI pathfinding algorithm (BFS), worked on UI/UX refinement, and contributed to the project's testing suite.
 
-All team members participated in design discussions, code reviews, and project planning meetings.

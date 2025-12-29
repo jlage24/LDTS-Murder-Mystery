@@ -8,6 +8,8 @@ This project was developed by *Diogo Afonso (up202406470@fe.up.pt)*, *João Lage
 
 For a more detailed version of this description click [here](./docs/README.md).
 
+---
+
 ## Screenshots & Gameplay
 
 The following visuals illustrate the general look of our game and its key mechanics:
