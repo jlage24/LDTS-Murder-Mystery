@@ -151,6 +151,17 @@ The `Difficulty` enum defines three levels, and game classes like `Arena` and `C
 These classes can be found in the following files:
 - [Difficulty.java](../src/main/java/com/t11g04/cluedo/model/game/Difficulty.java)
 
+#### Consequences
+Benefits of applying the Strategy pattern:
+- Easy to add new difficulty levels without modifying existing code
+- Difficulty-specific behavior is explicit rather than hidden in conditionals
+- Each difficulty level can be tested independently
+- Complies with Open/Closed Principle
+
+Drawbacks:
+- Behavior for each difficulty must be checked at runtime
+- Some coupling between Arena and Difficulty enum
+
 ---
 
 ## Known Code Smells
@@ -197,6 +208,20 @@ To improve the reliability of our test suite, the team opted to include JaCoCo f
 <p align="center">
   <b><i>Fig 6. Pitest mutation testing report</i></b>
 </p>
+
+### Mutation Testing Results
+
+**Final Mutation Coverage:** 31% (346/1133 mutations killed)
+**Line Coverage:** 85% (1085/1272 lines)
+**Test Strength:** 34%
+
+#### Understanding Mutation Coverage
+
+While line coverage measures which code is executed, mutation coverage measures
+whether tests actually verify correct behavior. Our 31% mutation coverage means
+that 31% of intentional bugs (mutations) introduced by PIT were caught by our tests.
+This is significantly more meaningful than simple line coverage, as it demonstrates
+that our tests have proper assertions and test different scenarios.
 
 ### How to Run Tests
 
