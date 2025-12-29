@@ -55,7 +55,7 @@ Our implementation divides classes by responsibility: models store game data and
 </p>
 
 <p align="center" justify="center">
-  <img src="diagrams/state_pattern.png"/>
+  <img src="diagrams/new_state_pattern.png"/>
 </p>
 <p align="center">
   <b><i>Fig 2. State Pattern implementation</i></b>
@@ -92,7 +92,7 @@ We applied the **Builder Pattern** through the `ArenaBuilder` hierarchy. This cr
 The `ArenaBuilder` is an abstract class that defines the construction interface, while `LoaderArenaBuilder` is a concrete implementation that reads map layouts from files. The `MysteryBuilder` helper class handles the random generation and distribution of clues on the built arena.
 
 <p align="center" justify="center">
-  <img src="diagrams/builder.png"/>
+  <img src="diagrams/new_builder.png"/>
 </p>
 <p align="center">
   <b><i>Fig 3. Builder pattern for arena construction</i></b>
